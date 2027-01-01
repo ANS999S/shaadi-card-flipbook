@@ -1,9 +1,10 @@
-name: Build Shaadi Card Android APK
+name: Build Shaadi Card Android APK and PDF
 
 on:
   push:
     paths:
       - 'android/**'
+      - 'scripts/**'
       - '.github/workflows/build-android-apk.yml'
   workflow_dispatch:
 
@@ -23,13 +24,19 @@ jobs:
           java-version: '17'
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
-      - name: Build installable debug APK
+      - name: Build installable offline APK
         working-directory: android
         run: gradle --no-daemon assembleDebug
-      - name: Upload APK
+      - name: Create print-ready PDF
+        run: |
+          python -m pip install --quiet reportlab
+          python scripts/create_pdf.py
+      - name: Upload APK and PDF
         uses: actions/upload-artifact@v4
         with:
-          name: Shaadi-Card-Android-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: Shaadi-Card-App-and-PDF
+          path: |
+            android/app/build/outputs/apk/debug/app-debug.apk
+            dist/Shaadi-Card-Invitation.pdf
           if-no-files-found: error
           retention-days: 14
