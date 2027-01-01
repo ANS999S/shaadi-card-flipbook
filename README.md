@@ -7,6 +7,7 @@ A responsive, installable wedding invitation designer built as a lightweight web
 - 30 editable invitation designs in the first collection.
 - Search and category filters: Royal, Floral, Modern, Classic, Traditional and Minimal.
 - Live editor for Groom/Husband name, Bride/Wife name, wedding date, wedding time, venue, address and message.
+- Invitation-card wording in English, Hindi and Bengali, including localized date and time labels.
 - Private couple-photo upload with in-browser compression, circular portrait crop, zoom and position controls.
 - Ten selectable colour themes that can be applied to any invitation design.
 - Save and reopen cards in a device-local collection.
