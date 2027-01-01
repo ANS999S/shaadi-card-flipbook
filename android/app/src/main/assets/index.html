@@ -107,7 +107,7 @@ body.immersive{min-height:100dvh;height:100dvh;padding:0;overflow:hidden;justify
     }
   });
   render();
-  syncFullscreen();
+  // Fullscreen is managed natively by the Android Activity.
 })();
 </script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>
