@@ -63,8 +63,8 @@ jobs:
           manifest = json.loads(Path("manifest.webmanifest").read_text(encoding="utf-8"))
           assert manifest.get("name") == "Shaadi Card Studio"
           assert manifest.get("start_url") and manifest.get("icons")
-          for page in ("privacy.html", "terms.html", "help.html"):
-              assert Path(page).is_file(), f"Missing public help or policy page: {page}"
+          for page in ("privacy.html", "terms.html", "help.html", "robots.txt", "sitemap.xml"):
+              assert Path(page).is_file(), f"Missing public site resource: {page}"
 
           app_script = scripts[0]
           for feature in (
@@ -83,6 +83,7 @@ jobs:
           assert "data:image/jpeg;base64," in app_script
           assert "localStorage" in app_script
           assert "./privacy.html" in html and "./terms.html" in html and "./help.html" in html
+          assert "rel=\"canonical\"" in html
           print("HTML IDs, manifest and required app features: OK")
           PY
       - name: Check JavaScript syntax
