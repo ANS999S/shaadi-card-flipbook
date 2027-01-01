@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#6f1c2e"><meta name="description" content="A beautiful three-page Shaadi Card invitation with a page-turning effect.">
+<meta name="theme-color" content="#6f1c2e"><meta name="description" content="A beautiful three-page Shaadi Card invitation with a page-turning effect."><meta name="application-name" content="Shaadi Card"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Shaadi Card"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/icon.svg">
 <title>Shaadi Card — A Celebration of Love</title>
 <style>
 :root{--wine:#741d31;--gold:#c08b2c;--cream:#fff8ec;--ink:#422c25}
@@ -15,7 +15,7 @@ header{text-align:center;margin-bottom:16px}header .eyebrow{font:600 11px/1.4 sy
 .page:nth-child(1){z-index:50}.page:nth-child(2){z-index:49}.page:nth-child(3){z-index:48}
 .controls{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:20px}.btn{border:1px solid #9a6a24;background:var(--wine);color:#fff8ec;padding:11px 19px;border-radius:999px;font:600 14px system-ui,sans-serif;min-width:94px;cursor:pointer;box-shadow:0 4px 12px #5b301b2b}.btn:disabled{opacity:.42;cursor:not-allowed}.share-btn{border:1px solid #9a6a24;background:#fff8ec;color:var(--wine);padding:11px 16px;border-radius:999px;font:600 14px system-ui,sans-serif;cursor:pointer;box-shadow:0 4px 12px #5b301b20}.count{min-width:65px;text-align:center;color:var(--wine);font:600 13px system-ui,sans-serif}.hint{margin:13px 0 0;text-align:center;color:#68472e;font:12px/1.5 system-ui,sans-serif}.footer{margin-top:17px;color:#735638;font:11px system-ui,sans-serif;text-align:center}
 @media(max-width:420px){body{padding-top:12px}.stage{width:min(94vw,390px)}.controls{margin-top:16px}.btn{padding:10px 14px;min-width:86px}}
-@media(prefers-reduced-motion:reduce){.page{transition:none}}
+@media(max-width:600px){body{min-height:100svh;min-height:100dvh;padding: max(10px,env(safe-area-inset-top)) 8px max(12px,env(safe-area-inset-bottom));justify-content:center;gap:0}header{margin-bottom:clamp(7px,2vh,16px)}header .eyebrow{font-size:10px}h1{font-size:clamp(23px,6vw,31px)}.stage{width:min(96vw,calc((100dvh - 190px)*.704))}.controls{gap:clamp(5px,1.8vw,12px);margin-top:clamp(10px,2vh,18px);flex-wrap:wrap}.btn{padding:10px 13px;min-width:78px}.share-btn{padding:10px 12px;font-size:12px}.count{min-width:48px}.hint{margin-top:9px}.footer{margin-top:10px}}@media(max-height:650px){header{margin-bottom:6px}.stage{width:min(78vw,calc((100dvh - 145px)*.704))}.controls{margin-top:8px}.hint,.footer{display:none}}@media(display-mode:standalone){body{min-height:100dvh}}@media(prefers-reduced-motion:reduce){.page{transition:none}}
 </style>
 </head>
 <body>
@@ -108,4 +108,5 @@ header{text-align:center;margin-bottom:16px}header .eyebrow{font:600 11px/1.4 sy
   render();
 })();
 </script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));}</script>
 </body></html>
