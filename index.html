@@ -137,32 +137,42 @@ body.immersive{min-height:100dvh;height:100dvh;padding:0;overflow:hidden;justify
 </script>
 <script>
 (()=> {
+ const button=document.getElementById('install-app');
  let deferredPrompt=null;
- const installButton=document.getElementById('install-app');
- const isInstalled=()=>window.matchMedia('(display-mode: standalone)').matches||window.matchMedia('(display-mode: fullscreen)').matches||window.navigator.standalone===true||document.referrer.startsWith('android-app://');
- if(isInstalled()){document.body.classList.add('app-installed');installButton.hidden=true;return;}
- installButton.hidden=false;
+ const isStandalone=()=>window.matchMedia('(display-mode: standalone)').matches||
+   window.matchMedia('(display-mode: fullscreen)').matches||
+   window.navigator.standalone===true||
+   document.referrer.startsWith('android-app://');
+ const isIOS=/iPhone|iPad|iPod/i.test(navigator.userAgent);
+ function hideInstall(){document.body.classList.add('app-installed');button.hidden=true;}
+ function showInstall(){document.body.classList.remove('app-installed');button.hidden=false;}
+ if(isStandalone()){hideInstall();return;}
+ // iOS does not implement beforeinstallprompt; show the manual Safari instruction.
+ if(isIOS) showInstall();
+ else button.hidden=true;
  window.addEventListener('beforeinstallprompt',event=>{
-   event.preventDefault();deferredPrompt=event;installButton.hidden=false;
+   event.preventDefault();
+   deferredPrompt=event;
+   if(!isStandalone()) showInstall();
  });
- window.addEventListener('appinstalled',()=>{deferredPrompt=null;document.body.classList.add('app-installed');installButton.hidden=true;});
- installButton.addEventListener('click',async()=>{
+ window.addEventListener('appinstalled',()=>{
+   deferredPrompt=null;
+   hideInstall();
+ });
+ window.addEventListener('pageshow',()=>{
+   if(isStandalone()) hideInstall();
+ });
+ button.addEventListener('click',async()=>{
    if(deferredPrompt){
      deferredPrompt.prompt();
      const choice=await deferredPrompt.userChoice;
      deferredPrompt=null;
-     if(choice.outcome==='accepted'){installButton.hidden=true;}
+     if(choice.outcome==='accepted') hideInstall();
+     else if(!isIOS) button.hidden=true;
      return;
    }
-   const ua=navigator.userAgent;
-   const isiPhone=/iPhone|iPad|iPod/i.test(ua);
-   const isAndroid=/Android/i.test(ua);
-   if(isiPhone){
-     alert('iPhone: Is page ko Safari mein kholiye. Neeche Share button dabaiye, phir Add to Home Screen chuniye aur Add dabaiye.');
-   }else if(isAndroid){
-     alert('Install popup abhi browser ne nahi diya. Link ko Chrome mein kholiye, phir ⋮ menu > Install app dabaiye.');
-   }else{
-     alert('Is device ke browser mein direct install available nahi hai. Browser menu mein Install app ya Add to Home Screen dekhein.');
+   if(isIOS){
+     alert('Safari mein Share button dabaiye, phir Add to Home Screen chuniye aur Add dabaiye.');
    }
  });
 })();
