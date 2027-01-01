@@ -90,7 +90,7 @@ body.immersive{min-height:100dvh;height:100dvh;padding:0;overflow:hidden;justify
   });
   const shareButton=document.getElementById('share-invitation');
   shareButton.addEventListener('click',async()=>{
-    const shareData={title:'Shaadi Card — A Celebration of Love',text:'Aapko shaadi ka invitation bheja hai. Dekhiye:',url:window.location.href};
+    const shareData={title:'Shaadi Card — A Celebration of Love',text:'Aapko shaadi ka invitation bheja hai. Dekhiye:',url:'https://ans999s.github.io/shaadi-card-flipbook/'};
     try{
       if(navigator.share){await navigator.share(shareData);}
       else if(navigator.clipboard && window.isSecureContext){
