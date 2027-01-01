@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ans999s.github.io/shaadi-card-flipbook/sitemap.xml
