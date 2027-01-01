@@ -19,7 +19,7 @@ header{text-align:center;margin-bottom:16px}header .eyebrow{font:600 11px/1.4 sy
 body.immersive{min-height:100dvh;height:100dvh;padding:0;overflow:hidden;justify-content:center;background:#ead9bb}body.immersive header,body.immersive .hint,body.immersive .footer{display:none}body.immersive .stage{width:min(100vw,calc((100dvh - 72px)*.704));max-width:none}body.immersive .controls{position:fixed;z-index:300;left:0;right:0;bottom:env(safe-area-inset-bottom);margin:0;padding:8px;gap:7px;background:linear-gradient(180deg,#ead9bb00,#ead9bbef 30%);backdrop-filter:blur(5px)}body.immersive .full-btn{font-size:20px;line-height:1;padding:7px 11px;min-width:40px}.full-btn{font-size:20px;line-height:1;padding:8px 11px;min-width:40px}@media(max-height:500px) and (orientation:landscape){body.immersive .stage{width:min(76vw,calc((100dvh - 58px)*.704))}}
 </style>
 </head>
-<body>
+<body class="immersive">
 <header><div class="eyebrow">A special invitation</div><h1>Shaadi Card</h1></header>
 <main class="stage" aria-label="Three-page wedding invitation book">
  <div class="book" id="book">
@@ -107,7 +107,7 @@ body.immersive{min-height:100dvh;height:100dvh;padding:0;overflow:hidden;justify
     }
   });
   const fullButton=document.getElementById("fullscreen-toggle");
-  let cssImmersive=false;
+  let cssImmersive=true;
   function syncFullscreen(){const on=!!document.fullscreenElement||cssImmersive;document.body.classList.toggle("immersive",on);fullButton.textContent=on?"⤢":"⛶";fullButton.title=on?"Exit Full Screen":"Full Screen";fullButton.setAttribute("aria-label",fullButton.title);}
   fullButton.addEventListener("click",async()=>{
     const entering=!document.body.classList.contains("immersive");
