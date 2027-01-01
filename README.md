@@ -44,4 +44,4 @@ The goal is not to promise a search or app-store ranking. It is to earn repeat u
 
 ## Local data and privacy
 
-Saved invitations and favourites are kept in the current browser on the current device. Clearing browser site data can remove them, so download important cards as PNG backups.
+Saved invitations and favourites are kept in the current browser on the current device. Clearing browser site data can remove them, so use Export backup to keep a portable JSON copy and download important invitations as PNG files.
