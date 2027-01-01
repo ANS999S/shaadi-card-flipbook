@@ -107,14 +107,15 @@ body.immersive{min-height:100dvh;height:100dvh;padding:0;overflow:hidden;justify
     }
   });
   const fullButton=document.getElementById("fullscreen-toggle");
-  function syncFullscreen(){const on=!!document.fullscreenElement||document.body.classList.contains("immersive");document.body.classList.toggle("immersive",on);fullButton.textContent=on?"⤢":"⛶";fullButton.title=on?"Exit Full Screen":"Full Screen";fullButton.setAttribute("aria-label",fullButton.title);}
+  let cssImmersive=false;
+  function syncFullscreen(){const on=!!document.fullscreenElement||cssImmersive;document.body.classList.toggle("immersive",on);fullButton.textContent=on?"⤢":"⛶";fullButton.title=on?"Exit Full Screen":"Full Screen";fullButton.setAttribute("aria-label",fullButton.title);}
   fullButton.addEventListener("click",async()=>{
     const entering=!document.body.classList.contains("immersive");
-    document.body.classList.toggle("immersive",entering);
-    try{if(entering&&document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else if(!entering&&document.fullscreenElement)await document.exitFullscreen();}catch(e){}
+    cssImmersive=entering;
     syncFullscreen();
+    try{if(entering&&document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else if(!entering&&document.fullscreenElement)await document.exitFullscreen();}catch(e){}
   });
-  document.addEventListener("fullscreenchange",syncFullscreen);
+  document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement)cssImmersive=false;syncFullscreen();});
   render();
   syncFullscreen();
 })();
