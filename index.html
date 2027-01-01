@@ -128,7 +128,16 @@ body.immersive{min-height:100dvh;height:100dvh;padding:0;overflow:hidden;justify
      if(choice.outcome==='accepted'){installButton.hidden=true;}
      return;
    }
-   alert('Agar link WhatsApp ke andar khula hai, pehle ⋮ menu se Open in Chrome chunein. Android Chrome mein ⋮ > Install app / Add to Home screen dabayein. iPhone par Safari mein Share > Add to Home Screen chunein. Har browser automatic install popup nahi dikhata.');
+   const ua=navigator.userAgent;
+   const isiPhone=/iPhone|iPad|iPod/i.test(ua);
+   const isAndroid=/Android/i.test(ua);
+   if(isiPhone){
+     alert('iPhone: Is page ko Safari mein kholiye. Neeche Share button dabaiye, phir Add to Home Screen chuniye aur Add dabaiye.');
+   }else if(isAndroid){
+     alert('Install popup abhi browser ne nahi diya. Link ko Chrome mein kholiye, phir ⋮ menu > Install app dabaiye.');
+   }else{
+     alert('Is device ke browser mein direct install available nahi hai. Browser menu mein Install app ya Add to Home Screen dekhein.');
+   }
  });
 })();
 </script>
