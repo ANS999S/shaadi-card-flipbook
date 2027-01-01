@@ -51,7 +51,7 @@ jobs:
           required_ids = [
               "gallery", "editor", "saved", "favorites", "preview",
               "photo-file", "photo-controls", "photo-zoom", "photo-x",
-              "photo-y", "palette", "export-backup", "import-backup",
+              "photo-y", "palette", "language", "export-backup", "import-backup",
           ]
           missing = [key for key in required_ids if key not in parser.ids]
           assert not missing, f"Missing required UI elements: {missing}"
@@ -71,6 +71,8 @@ jobs:
               "function exportBackup()",
               "function importBackupFile(file)",
               "function renderFavorites()",
+              "function dateText(v,lang)",
+              "const wording=",
           ):
               assert feature in app_script, f"Missing app feature: {feature}"
 
