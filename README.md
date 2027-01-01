@@ -8,7 +8,9 @@ A responsive, installable wedding invitation designer built as a lightweight web
 - Search and category filters: Royal, Floral, Modern, Classic, Traditional and Minimal.
 - Live editor for Groom/Husband name, Bride/Wife name, wedding date, wedding time, venue, address and message.
 - Save and reopen cards in a device-local collection.
-- Mark favourite designs.
+- Mark favourite designs and browse them in a dedicated Favourites shelf.
+- Export and import a portable JSON backup of saved cards and favourites; imports merge with the current device collection.
+- Keyboard-visible focus states and reduced-motion support for more accessible use.
 - Export a 1600 × 2240 PNG, share where the browser supports file sharing, or print/save as PDF.
 - PWA installation support and an offline app shell after the first successful load.
 - No sign-in or server-side storage: saved card details remain in the browser's local storage.
@@ -26,6 +28,19 @@ A responsive, installable wedding invitation designer built as a lightweight web
 - The Android WebView source at `android/app/src/main/assets/index.html` has not yet been synchronized with this release. Sync it only after the web version has been checked on mobile.
 - Android APK build and app-store publishing are separate later steps. No Play Store upload is part of this release.
 - The previous three-page flipbook is preserved on branch `backup/before-template-gallery-2027-01-02`.
+
+## Product direction
+
+Shaadi Card Studio is being developed around three practical strengths: simple mobile-first editing, privacy-first local saving, and wedding invitations that can be shared or printed without requiring an account.
+
+### Next product milestones
+
+1. **More personal design control:** optional photo uploads, font and colour controls, and portrait, square, and story-sized exports.
+2. **More inclusive invitations:** clear, optional wording styles and regional-language support, with proper script shaping and right-to-left layout where needed.
+3. **A complete guest experience:** optional shareable event pages, RSVP collection, and event details. These require a carefully designed hosted service; they are not part of the current offline-only release.
+4. **Quality and discoverability:** test on small Android screens, keyboard and screen-reader access, export reliability, page speed, and useful search/share previews.
+
+The goal is not to promise a search or app-store ranking. It is to earn repeat use through reliable exports, inclusive templates, fast mobile editing, clear privacy choices, and a genuinely useful guest experience.
 
 ## Local data and privacy
 
