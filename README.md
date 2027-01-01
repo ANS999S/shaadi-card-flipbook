@@ -7,9 +7,11 @@ A responsive, installable wedding invitation designer built as a lightweight web
 - 30 editable invitation designs in the first collection.
 - Search and category filters: Royal, Floral, Modern, Classic, Traditional and Minimal.
 - Live editor for Groom/Husband name, Bride/Wife name, wedding date, wedding time, venue, address and message.
+- Private couple-photo upload with in-browser compression, circular portrait crop, zoom and position controls.
+- Ten selectable colour themes that can be applied to any invitation design.
 - Save and reopen cards in a device-local collection.
 - Mark favourite designs and browse them in a dedicated Favourites shelf.
-- Export and import a portable JSON backup of saved cards and favourites; imports merge with the current device collection.
+- Export and import a portable JSON backup of saved cards, favourites, selected themes and compressed couple photos; imports merge with the current device collection.
 - Keyboard-visible focus states and reduced-motion support for more accessible use.
 - Export a 1600 × 2240 PNG, share where the browser supports file sharing, or print/save as PDF.
 - PWA installation support and an offline app shell after the first successful load.
@@ -44,4 +46,4 @@ The goal is not to promise a search or app-store ranking. It is to earn repeat u
 
 ## Local data and privacy
 
-Saved invitations and favourites are kept in the current browser on the current device. Clearing browser site data can remove them, so use Export backup to keep a portable JSON copy and download important invitations as PNG files.
+Saved invitations, favourites, colour choices and compressed couple photos are kept in the current browser on the current device. Photo processing happens in the browser; this release does not upload those photos to a server. Clearing browser site data can remove saved content, so use Export backup to keep a portable JSON copy and download important invitations as PNG files. The browser's storage limit still applies.
