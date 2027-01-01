@@ -1,0 +1,84 @@
+name: Web quality checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate the web app
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Validate HTML structure, app features and metadata
+        run: |
+          python - <<'PY'
+          import json
+          import re
+          from collections import Counter
+          from html.parser import HTMLParser
+          from pathlib import Path
+
+          html = Path("index.html").read_text(encoding="utf-8")
+          class IdParser(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.ids = []
+              def handle_starttag(self, tag, attrs):
+                  for key, value in attrs:
+                      if key == "id" and value:
+                          self.ids.append(value)
+
+          parser = IdParser()
+          parser.feed(html)
+          duplicates = [key for key, count in Counter(parser.ids).items() if count > 1]
+          assert not duplicates, f"Duplicate HTML IDs: {duplicates}"
+
+          required_ids = [
+              "gallery", "editor", "saved", "favorites", "preview",
+              "photo-file", "photo-controls", "photo-zoom", "photo-x",
+              "photo-y", "palette", "export-backup", "import-backup",
+          ]
+          missing = [key for key in required_ids if key not in parser.ids]
+          assert not missing, f"Missing required UI elements: {missing}"
+
+          scripts = re.findall(r"<script>([\\s\\S]*?)</script>", html)
+          assert len(scripts) == 1, "Expected exactly one inline application script"
+          Path("/tmp/shaadi-card-app.js").write_text(scripts[0], encoding="utf-8")
+
+          manifest = json.loads(Path("manifest.webmanifest").read_text(encoding="utf-8"))
+          assert manifest.get("name") == "Shaadi Card Studio"
+          assert manifest.get("start_url") and manifest.get("icons")
+
+          app_script = scripts[0]
+          for feature in (
+              "function compressPhoto(file)",
+              "function paletteFor(t,d)",
+              "function exportBackup()",
+              "function importBackupFile(file)",
+              "function renderFavorites()",
+          ):
+              assert feature in app_script, f"Missing app feature: {feature}"
+
+          assert "data:image/jpeg;base64," in app_script
+          assert "localStorage" in app_script
+          print("HTML IDs, manifest and required app features: OK")
+          PY
+      - name: Check JavaScript syntax
+        run: node --check /tmp/shaadi-card-app.js
+      - name: Check service worker cache version
+        run: grep -Eq 'shaadi-card-studio-v[0-9]+' sw.js
