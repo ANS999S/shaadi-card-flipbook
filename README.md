@@ -4,6 +4,8 @@ A responsive, installable wedding invitation designer built as a lightweight web
 
 ## Current web release
 
+Public website: https://ans999s.github.io/shaadi-card-flipbook/
+
 - 30 editable invitation designs in the first collection.
 - Search and category filters: Royal, Floral, Modern, Classic, Traditional and Minimal.
 - Live editor for Groom/Husband name, Bride/Wife name, wedding date, wedding time, venue, address and message.
