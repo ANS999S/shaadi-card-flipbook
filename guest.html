@@ -160,7 +160,6 @@
           input.name = "event-" + index;
           input.value = value;
           input.required = true;
-          if (value === "yes") input.checked = true;
           choice.append(input, document.createTextNode(label));
           options.append(choice);
         });
