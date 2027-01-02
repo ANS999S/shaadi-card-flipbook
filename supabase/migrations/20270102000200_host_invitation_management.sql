@@ -167,6 +167,10 @@ begin
   if p_guest_count > v_invite.max_party_size then
     return jsonb_build_object('status', 'invalid_guest_count');
   end if;
+  -- A reply must include exactly one answer for every event on this invitation.
+  if jsonb_array_length(p_responses) <> cardinality(v_invite.event_ids) then
+    return jsonb_build_object('status', 'invalid_event');
+  end if;
 
   for v_item in select value from jsonb_array_elements(p_responses)
   loop
