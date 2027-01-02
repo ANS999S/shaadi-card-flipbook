@@ -1,4 +1,5 @@
 import { createHash, createHmac } from "node:crypto";
+import { isIP } from "node:net";
 import { validateRsvpPayload } from "../lib/rsvp-validation.mjs";
 
 const NO_STORE = {
@@ -43,8 +44,14 @@ export default {
       if (databaseUrl.protocol !== "https:") throw new Error("https_required");
     } catch { return reply(503, { error: "rsvp_service_not_configured" }); }
 
-    const rawIp = (request.headers.get("x-forwarded-for") || "").split(",")[0].trim()
-      || request.headers.get("x-real-ip") || "unknown";
+    // Vercel supplies the public client IP in x-vercel-forwarded-for.
+    // Validate it before hashing; never store the raw address.
+    const forwardedIp = request.headers.get("x-vercel-forwarded-for")
+      || request.headers.get("x-forwarded-for")
+      || request.headers.get("x-real-ip")
+      || "";
+    const ipCandidate = forwardedIp.split(",")[0].trim();
+    const rawIp = isIP(ipCandidate) ? ipCandidate : "unknown";
     const ipHash = createHmac("sha256", rateLimitSecret).update(rawIp).digest("hex");
     const tokenHash = createHash("sha256").update(payload.invitationToken).digest("hex");
 
