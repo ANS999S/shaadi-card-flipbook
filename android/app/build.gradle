@@ -15,8 +15,8 @@ android {
         applicationId 'com.ans999s.shaadicard.installfix'
         minSdk 23
         targetSdk 35
-        versionCode 5
-        versionName '1.4.0'
+        versionCode 6
+        versionName '1.5.0'
     }
 
     signingConfigs {
@@ -33,5 +33,9 @@ android {
             signingConfig signingConfigs.release
             minifyEnabled false
         }
+    }
+    dependencies {
+        implementation 'androidx.core:core:1.15.0'
+        implementation 'androidx.webkit:webkit:1.14.0'
     }
 }
