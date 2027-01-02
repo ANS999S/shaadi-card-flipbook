@@ -61,7 +61,7 @@
           <p class="muted">Please reply for each event. No guest account is needed.</p>
           <form id="rsvp-form">
             <label class="field"><span>Your name</span><input id="guest-name" name="guestName" autocomplete="name" maxlength="80" required placeholder="Enter your full name"></label>
-            <label class="field"><span>Total number of guests in your party</span><input id="guest-count" name="guestCount" type="number" min="1" max="20" value="1" required></label>
+            <label class="field"><span>Total number of guests in your party</span><input id="guest-count" name="guestCount" type="number" min="1" max="20" value="1" required><small id="party-limit-note" class="muted">Choose the total number of people covered by this invitation.</small></label>
             <div id="response-fields"></div>
             <label class="field"><span>Note to the hosts (optional)</span><textarea id="guest-note" name="note" maxlength="500" placeholder="Add a short note"></textarea></label>
             <button id="submit" class="submit" type="submit">Send my RSVP</button>
@@ -132,7 +132,13 @@
       if (!data.events.every((event) => UUID_RE.test(event.id) && typeof event.title === "string")) {
         throw new Error("This invitation contains invalid event details.");
       }
+      const maxPartySize = Number(data.maxPartySize);
+      if (!Number.isInteger(maxPartySize) || maxPartySize < 1 || maxPartySize > 20) {
+        throw new Error("This invitation has an invalid guest limit.");
+      }
       invitation = data;
+      $("guest-count").max = String(maxPartySize);
+      $("party-limit-note").textContent = "This invitation allows up to " + maxPartySize + (maxPartySize === 1 ? " guest." : " guests.");
       $("wedding-title").textContent = data.title || "A Celebration of Love";
       const names = [data.groomName, data.brideName].filter((name) => typeof name === "string" && name.trim()).join(" & ");
       $("couple").textContent = names;
@@ -181,8 +187,9 @@
         showStatus("Please enter a name between 2 and 80 characters.", "error");
         return;
       }
-      if (!Number.isInteger(guestCount) || guestCount < 1 || guestCount > 20) {
-        showStatus("Please enter a party size from 1 to 20.", "error");
+      const maxPartySize = Number(invitation.maxPartySize);
+      if (!Number.isInteger(guestCount) || guestCount < 1 || guestCount > maxPartySize) {
+        showStatus("This invitation allows a party size from 1 to " + maxPartySize + ".", "error");
         return;
       }
       const responses = invitation.events.map((item, index) => {
@@ -212,6 +219,7 @@
           invitation_not_found:"This invitation link has expired or has been revoked. Please contact the hosts.",
           too_many_requests:"Too many attempts have been made. Please try again later.",
           invalid_event_selection:"One or more event choices are no longer available. Please reopen your invitation.",
+          invalid_guest_count:"The party size is above the limit for this invitation. Please correct it or contact the hosts.",
         };
         showStatus(messages[error.message] || "We could not submit your RSVP right now. Please try again later.", "error");
       } finally {
