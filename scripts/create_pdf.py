@@ -7,7 +7,7 @@ from reportlab.lib.utils import ImageReader
 from reportlab.lib.colors import HexColor
 
 html = Path("android/app/src/main/assets/index.html").read_text(encoding="utf-8")
-match = re.search(r'<section class="page"[^>]*>\\s*<img[^>]+src="data:image/png;base64,([^"]+)"', html)
+match = re.search(r'<section class="page"[^>]*>\s*<img[^>]+src="data:image/png;base64,([^"]+)"', html)
 if not match:
     raise SystemExit("Could not find the embedded front-cover artwork")
 raw = base64.b64decode(match.group(1))
@@ -38,7 +38,6 @@ def frame(title, subtitle):
     c.setFillColor(HexColor("#8b766b")); c.setFont("Times-Italic", 12)
     c.drawCentredString(w/2, h-160, subtitle)
 
-# Page 2: editable name fields in the app; blank lines in print PDF.
 frame("Together With Our Families", "We joyfully invite you to celebrate")
 c.setFillColor(HexColor("#a77b3e")); c.setFont("Helvetica-Bold", 10)
 c.drawCentredString(w/2, h-245, "BRIDE / WIFE")
@@ -49,10 +48,8 @@ c.drawCentredString(w/2, h-390, "GROOM / HUSBAND")
 c.setStrokeColor(HexColor("#c6a36c")); c.line(90, h-420, w-90, h-420)
 c.showPage()
 
-# Page 3: event details.
 frame("The Celebration", "Please join us on our special day")
-labels = [("DATE", h-255), ("TIME", h-335), ("VENUE", h-415), ("ADDRESS", h-495)]
-for label, y in labels:
+for label, y in [("DATE", h-255), ("TIME", h-335), ("VENUE", h-415), ("ADDRESS", h-495)]:
     c.setFillColor(HexColor("#a77b3e")); c.setFont("Helvetica-Bold", 10)
     c.drawCentredString(w/2, y, label)
     c.setStrokeColor(HexColor("#d5bd91")); c.line(85, y-28, w-85, y-28)
