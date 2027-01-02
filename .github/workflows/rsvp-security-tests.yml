@@ -1,0 +1,38 @@
+name: RSVP security tests
+
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "api/**"
+      - "lib/**"
+      - "tests/**"
+      - "package.json"
+      - ".github/workflows/rsvp-security-tests.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "api/**"
+      - "lib/**"
+      - "tests/**"
+      - "package.json"
+      - ".github/workflows/rsvp-security-tests.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  rsvp-tests:
+    name: RSVP API and validation tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run test suite
+        run: npm test
