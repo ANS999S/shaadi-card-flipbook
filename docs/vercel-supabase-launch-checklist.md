@@ -31,7 +31,19 @@ Vercel's Git integration can make a Preview deployment for branch pushes and dep
 
 Use Supabase's current **publishable** and **secret** key types. Its current documentation says the legacy `anon` and `service_role` keys are being deprecated in early 2027. A secret key bypasses Row Level Security, so it belongs only in trusted backend code. See [Supabase API keys](https://supabase.com/docs/guides/getting-started/api-keys) and [securing data](https://supabase.com/docs/guides/database/secure-data).
 
-## 3. Add Vercel environment variables
+## 3. Configure Supabase Auth URLs
+
+In Supabase: Authentication → URL Configuration.
+
+- Set the Site URL to the exact Vercel Preview origin while testing (for example `https://your-preview.vercel.app`).
+- Add the exact host portal URL (for example `https://your-preview.vercel.app/host.html`) to the allowed Redirect URLs.
+- When a production domain is chosen, add its host portal URL and update the Site URL accordingly.
+- Use HTTPS only. Do not use wildcard redirects broader than the application needs.
+- Confirm the email-confirmation link returns to the host portal and the Supabase session is detected after redirect.
+
+This matters because the host account uses email/password Supabase Auth and the portal detects the session in the redirect URL.
+
+## 4. Add Vercel environment variables
 
 In Vercel: Project → Settings → Environment Variables. Add these for the Preview environment first:
 
@@ -47,7 +59,7 @@ After adding or changing variables, redeploy so the function receives the new va
 
 Do not paste any secret into chat, GitHub issues, source files or screenshots. Do not share the secret key with the guest-facing browser.
 
-## 4. Validate before turning on public RSVPs
+## 5. Validate before turning on public RSVPs
 
 - Run `npm test` locally or in CI.
 - Confirm a non-POST request is rejected.
@@ -65,7 +77,7 @@ Do not paste any secret into chat, GitHub issues, source files or screenshots. D
 
 The request-level tests in `tests/rsvp-api.test.mjs` exercise the Vercel handler without requiring a live Supabase project. They do not replace end-to-end testing against a disposable Supabase test project.
 
-## 5. Production cutover (later)
+## 6. Production cutover (later)
 
 Only after host sign-in, guest form, token controls, owner-only exports and end-to-end checks all pass:
 1. Set Production environment variables.
