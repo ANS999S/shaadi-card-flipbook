@@ -150,19 +150,19 @@ begin
   for v_item in select value from jsonb_array_elements(p_responses)
   loop
     if jsonb_typeof(v_item) is distinct from 'object' then
-      raise exception using errcode = 'P0001', message = 'invalid_rsvp';
+      return jsonb_build_object('status', 'invalid_rsvp');
     end if;
     begin
       v_event_id := (v_item ->> 'event_id')::uuid;
     exception when others then
-      raise exception using errcode = 'P0001', message = 'invalid_event';
+      return jsonb_build_object('status', 'invalid_event');
     end;
     v_response := v_item ->> 'response';
     if v_response is null or v_response not in ('yes', 'no', 'maybe')
        or not (v_event_id = any(v_invite.event_ids))
        or not exists (select 1 from public.wedding_events e where e.id = v_event_id and e.wedding_id = v_invite.wedding_id)
        or v_event_id = any(v_seen) then
-      raise exception using errcode = 'P0001', message = 'invalid_event';
+      return jsonb_build_object('status', 'invalid_event');
     end if;
     v_seen := array_append(v_seen, v_event_id);
   end loop;
