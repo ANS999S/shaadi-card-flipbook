@@ -52,6 +52,7 @@ jobs:
               "gallery", "editor", "saved", "favorites", "preview",
               "photo-file", "photo-controls", "photo-zoom", "photo-x",
               "photo-y", "palette", "language", "export-backup", "import-backup", "share-link", "guest", "guest-calendar",
+              "hero-card-preview", "hero-card-name", "hero-open",
           ]
           missing = [key for key in required_ids if key not in parser.ids]
           assert not missing, f"Missing required UI elements: {missing}"
@@ -82,10 +83,14 @@ jobs:
               "function eventScheduleSvg()",
               "function dateText(v,lang)",
               "const wording=",
+              "function renderHeroPreview()",
+              "const floralTags=",
+              "floralDecor(t,p)",
           ):
               assert feature in app_script, f"Missing app feature: {feature}"
 
           assert "data:image/jpeg;base64," in app_script
+          assert 'import { floralDecor } from "./lib/floral-art.mjs"' in app_script
           assert "import { floralDecor }" in app_script and "floralDecor(t,p)" in app_script
           assert "const floralTags=" in app_script
           assert "localStorage" in app_script
