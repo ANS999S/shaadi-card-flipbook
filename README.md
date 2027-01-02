@@ -21,7 +21,7 @@ Public website: https://ans999s.github.io/shaadi-card-flipbook/
 - Guest-view links encode names and event details in the URL fragment and do not include photos. Anyone with the link can view those details.
 - PWA installation support and an offline app shell after the first successful load.
 - The current GitHub Pages web release still saves invitations locally in the browser and does not collect online RSVPs.
-- A host portal (`host.html`), private no-login guest RSVP page (`guest.html`), invitation issue/revoke and lookup endpoints, RSVP submission API and Supabase migrations are now in the repository. They are still an implementation branch and are not live on the public GitHub Pages site. Vercel, Supabase, environment variables, migration execution and end-to-end testing are required before launch.
+- A host portal (`host.html`), private no-login guest RSVP page (`guest.html`), invitation issue/revoke and lookup endpoints, RSVP submission API and Supabase migrations are now in the repository. Hosts can choose a 1–20 person party-size limit for each guest link; the database enforces it. They are still an implementation branch and are not live on the public GitHub Pages site. Vercel, Supabase, environment variables, migration execution and end-to-end testing are required before launch.
 
 ## Main files
 
