@@ -144,7 +144,9 @@
       return Number.isNaN(date.getTime()) ? "Date to be confirmed" : new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short" }).format(date);
     }
     function csvCell(value) {
-      const text = String(value ?? "");
+      let text = String(value ?? "");
+      // Prevent guest-controlled cells from being interpreted as spreadsheet formulas.
+      if (/^[\\s]*[=+@]/.test(text) || /^[\\s]*-/.test(text)) text = "'" + text;
       return '"' + text.replaceAll('"', '""') + '"';
     }
     async function hostApi(path, method, body) {
