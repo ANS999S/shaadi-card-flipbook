@@ -27,11 +27,12 @@ function validPayload(overrides = {}) {
   };
 }
 
-function makeRequest({ method = "POST", origin = ORIGIN, contentType = "application/json", body } = {}) {
+function makeRequest({ method = "POST", origin = ORIGIN, contentType = "application/json", body, vercelIp } = {}) {
   const headers = {};
   if (origin !== null) headers.origin = origin;
   if (contentType !== null) headers["content-type"] = contentType;
   headers["x-forwarded-for"] = `${IP}, 10.0.0.5`;
+  if (vercelIp) headers["x-vercel-forwarded-for"] = vercelIp;
   const options = { method, headers };
   if (method !== "GET" && method !== "HEAD") {
     options.body = body === undefined ? JSON.stringify(validPayload()) : body;
@@ -134,6 +135,22 @@ test("hashes invitation tokens and IP addresses before forwarding to Supabase", 
   assert.equal(response.status, 201);
   assert.deepEqual(await response.json(), { ok: true });
   assert.equal(response.headers.get("cache-control"), "no-store, max-age=0");
+});
+
+test("prefers Vercel's validated public client IP header for rate limiting", async () => {
+  configureBackend();
+  const vercelIp = "198.51.100.27";
+  globalThis.fetch = async (_input, init) => {
+    const body = JSON.parse(init.body);
+    assert.equal(
+      body.p_ip_hash,
+      createHmac("sha256", process.env.RSVP_RATE_LIMIT_SECRET).update(vercelIp).digest("hex"),
+    );
+    return new Response(JSON.stringify({ status: "submitted" }), { status: 200 });
+  };
+
+  const response = await rsvpHandler.fetch(makeRequest({ vercelIp }));
+  assert.equal(response.status, 201);
 });
 
 test("maps the database rate-limit response to HTTP 429", async () => {
