@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#681d31">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="View a private wedding invitation and send your RSVP.">
+  <title>Wedding Invitation — Shaadi Card Studio</title>
+  <style>
+    :root{--wine:#681d31;--gold:#b88a3f;--cream:#fffaf1;--ink:#38262b;--muted:#887a78;--line:#eadfcf;--green:#47765e}
+    *{box-sizing:border-box}body{margin:0;background:#f8f2e8;color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+    .shell{max-width:760px;margin:0 auto;padding:18px 14px 45px}.brand{display:flex;align-items:center;justify-content:center;gap:10px;padding:8px 0 18px;color:var(--wine)}
+    .mark{width:39px;height:39px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:21px}
+    .brand b{font:20px Georgia,serif;font-weight:500}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:.18em}
+    .card{background:#fff;border:1px solid var(--line);border-radius:17px;overflow:hidden;box-shadow:0 12px 40px #563a2410}
+    .hero{position:relative;text-align:center;padding:35px 22px 29px;background:linear-gradient(135deg,#fffaf1,#f0e2cc);border-bottom:1px solid var(--line)}
+    .ornament{color:var(--gold);font-size:23px;margin-bottom:12px}.eyebrow{font-size:10px;letter-spacing:.2em;color:#a47a3d;font-weight:800;margin:0 0 10px}
+    h1{font:500 clamp(29px,6vw,43px)/1.14 Georgia,serif;color:#4a2931;margin:0}.couple{font:italic 20px Georgia,serif;color:#9b6b3a;margin:13px 0 0}
+    .intro{font-size:12px;color:#75615a;line-height:1.65;max-width:490px;margin:14px auto 0}
+    .body{padding:24px 24px 27px}.section-title{font:500 24px Georgia,serif;color:#4a2931;margin:0 0 8px}
+    .muted{font-size:11px;color:var(--muted);line-height:1.65;margin:0 0 17px}
+    .events{display:grid;gap:12px;margin:17px 0 25px}.event{border:1px solid #e8ddcd;border-radius:12px;padding:15px;background:#fffdf9}
+    .event h3{font:19px Georgia,serif;color:#4a2931;margin:0 0 7px}.event time{display:block;color:#9b6b3a;font-size:12px;font-weight:700;margin-bottom:7px}
+    .event p{font-size:12px;color:#756b69;line-height:1.55;margin:5px 0 0;white-space:pre-line}
+    .field{display:flex;flex-direction:column;gap:7px;margin:13px 0}.field span,.group-label{font-size:11px;font-weight:750;color:#6d5c5a}
+    input,textarea,select{width:100%;border:1px solid #e7ddcf;border-radius:9px;padding:11px 12px;color:#4c3a38;background:#fffdf9;font:13px system-ui,sans-serif;outline:none}
+    textarea{min-height:84px;resize:vertical}input:focus,textarea:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px #d9bb7b22}
+    .event-response{margin:10px 0 0;padding-top:10px;border-top:1px solid #f0e8de}.response-options{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+    .choice{position:relative;display:flex;align-items:center;gap:7px;border:1px solid #e8ddcd;border-radius:24px;padding:8px 13px;background:white;color:#655752;font-size:11px;cursor:pointer}
+    .choice input{width:auto;margin:0;accent-color:var(--wine)}.choice:has(input:checked){background:#f7efe2;border-color:#c49b60;color:var(--wine);font-weight:750}
+    .submit{width:100%;border:1px solid var(--wine);border-radius:9px;background:var(--wine);color:#fff9ef;padding:13px 16px;font-weight:800;font-size:13px;min-height:46px;cursor:pointer;margin-top:8px}
+    .submit:disabled{opacity:.55;cursor:not-allowed}.note{font-size:10px;line-height:1.6;color:#988781;margin:12px 0 0}
+    .status{padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#f7f3e9;color:#665a53;font-size:12px;line-height:1.6;margin:13px 0}
+    .status.error{background:#fff0ef;border-color:#f0d7d4;color:#933d46}.status.success{background:#eef6ef;border-color:#d6e8d8;color:#3e704f}
+    .hidden{display:none!important}.success-view{text-align:center;padding:36px 22px}.success-view .ornament{font-size:31px}.success-view h2{font:500 29px Georgia,serif;color:#4a2931;margin:6px 0 10px}
+    .footer{text-align:center;color:#a39488;font-size:9px;letter-spacing:.08em;margin:19px 0 0}
+    @media(max-width:520px){.shell{padding:10px 9px 30px}.hero{padding:29px 16px 23px}.body{padding:20px 14px 22px}.event{padding:12px}.response-options{gap:6px}.choice{padding:8px 11px}}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <div class="brand"><span class="mark">✦</span><div><b>Shaadi Card</b><small>WEDDING INVITATION</small></div></div>
+    <div id="status" class="status" role="status" aria-live="polite">Opening your invitation…</div>
+
+    <article id="invitation" class="card hidden">
+      <header class="hero">
+        <div class="ornament" aria-hidden="true">✦ ❧ ✦</div>
+        <p class="eyebrow">YOU ARE CORDIALLY INVITED</p>
+        <h1 id="wedding-title">A Celebration of Love</h1>
+        <p class="couple" id="couple"></p>
+        <p class="intro">It would mean a great deal to have you with us. Please see the event details below and let us know which celebrations you can attend.</p>
+      </header>
+      <div class="body">
+        <h2 class="section-title">Wedding celebrations</h2>
+        <p class="muted">Please review the details for each event included in your invitation.</p>
+        <section id="events" class="events" aria-label="Wedding events"></section>
+
+        <section id="rsvp-section">
+          <h2 class="section-title">Your RSVP</h2>
+          <p class="muted">Please reply for each event. No guest account is needed.</p>
+          <form id="rsvp-form">
+            <label class="field"><span>Your name</span><input id="guest-name" name="guestName" autocomplete="name" maxlength="80" required placeholder="Enter your full name"></label>
+            <label class="field"><span>Total number of guests in your party</span><input id="guest-count" name="guestCount" type="number" min="1" max="20" value="1" required><small id="party-limit-note" class="muted">Choose the total number of people covered by this invitation.</small></label>
+            <div id="response-fields"></div>
+            <label class="field"><span>Note to the hosts (optional)</span><textarea id="guest-note" name="note" maxlength="500" placeholder="Add a short note"></textarea></label>
+            <button id="submit" class="submit" type="submit">Send my RSVP</button>
+            <p class="note">Your response is shared with the wedding hosts. Do not include passwords, payment information or other sensitive details in your note.</p>
+          </form>
+        </section>
+
+        <section id="success-view" class="success-view hidden" aria-live="polite">
+          <div class="ornament" aria-hidden="true">✦</div>
+          <h2>Thank you for replying.</h2>
+          <p class="muted">Your RSVP has been received by the wedding hosts.</p>
+        </section>
+      </div>
+    </article>
+    <p class="footer">A PERSONAL INVITATION · SHAADI CARD STUDIO</p>
+  </main>
+
+  <script type="module">
+    import { formatEventDate, formatEventTime } from "./lib/event-time.mjs";
+    const $ = (id) => document.getElementById(id);
+    let invitationToken = "";
+    let invitation = null;
+    let submitting = false;
+    const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+
+    function showStatus(message, type = "info") {
+      const node = $("status");
+      node.textContent = message;
+      node.className = "status" + (type === "error" ? " error" : type === "success" ? " success" : "");
+      node.classList.remove("hidden");
+    }
+    function make(tag, className, value) {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (value !== undefined) node.textContent = String(value);
+      return node;
+    }
+    function dateText(value, timeZone = "Asia/Kolkata") {
+      return formatEventDate(value, timeZone);
+    }
+    function timeText(value, timeZone = "Asia/Kolkata") {
+      return formatEventTime(value, timeZone);
+    }
+    function tokenFromHash() {
+      const match = /^#rsvp=([A-Za-z0-9_-]{32,128})$/.exec(location.hash || "");
+      return match?.[1] || "";
+    }
+    async function postJson(path, data) {
+      const response = await fetch(path, {
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify(data),
+        cache:"no-store",
+        credentials:"same-origin",
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(result.error || "The request could not be completed.");
+      return result;
+    }
+
+    function renderInvitation(data) {
+      if (!data || !Array.isArray(data.events) || data.events.length < 1 || data.events.length > 8) {
+        throw new Error("This invitation could not be opened.");
+      }
+      if (!data.events.every((event) => UUID_RE.test(event.id) && typeof event.title === "string")) {
+        throw new Error("This invitation contains invalid event details.");
+      }
+      const maxPartySize = Number(data.maxPartySize);
+      if (!Number.isInteger(maxPartySize) || maxPartySize < 1 || maxPartySize > 20) {
+        throw new Error("This invitation has an invalid guest limit.");
+      }
+      invitation = data;
+      $("guest-count").max = String(maxPartySize);
+      $("party-limit-note").textContent = "This invitation allows up to " + maxPartySize + (maxPartySize === 1 ? " guest." : " guests.");
+      $("wedding-title").textContent = data.title || "A Celebration of Love";
+      const names = [data.groomName, data.brideName].filter((name) => typeof name === "string" && name.trim()).join(" & ");
+      $("couple").textContent = names;
+
+      const eventsRoot = $("events");
+      const responseRoot = $("response-fields");
+      eventsRoot.replaceChildren();
+      responseRoot.replaceChildren();
+
+      data.events.forEach((event, index) => {
+        const card = make("article", "event");
+        card.append(make("h3", "", event.title));
+        const eventTimeZone = typeof event.timeZone === "string" && event.timeZone ? event.timeZone : "Asia/Kolkata";
+        const when = make("time", "", dateText(event.startsAt, eventTimeZone) + (timeText(event.startsAt, eventTimeZone) ? " · " + timeText(event.startsAt, eventTimeZone) : ""));
+        card.append(when);
+        if (event.venue) card.append(make("p", "", event.venue));
+        if (event.address) card.append(make("p", "", event.address));
+        if (event.note) card.append(make("p", "", event.note));
+        const responseBox = make("div", "event-response");
+        responseBox.append(make("span", "group-label", "Can you attend this event?"));
+        const options = make("div", "response-options");
+        [["yes","Yes"],["no","No"],["maybe","Not sure"]].forEach(([value,label]) => {
+          const choice = make("label", "choice");
+          const input = make("input");
+          input.type = "radio";
+          input.name = "event-" + index;
+          input.value = value;
+          input.required = true;
+          choice.append(input, document.createTextNode(label));
+          options.append(choice);
+        });
+        responseBox.append(options);
+        card.append(responseBox);
+        eventsRoot.append(card);
+      });
+
+      $("status").classList.add("hidden");
+      $("invitation").classList.remove("hidden");
+    }
+
+    $("rsvp-form").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (submitting || !invitation) return;
+      const guestName = $("guest-name").value.trim();
+      const guestCount = Number($("guest-count").value);
+      if (guestName.length < 2 || guestName.length > 80) {
+        showStatus("Please enter a name between 2 and 80 characters.", "error");
+        return;
+      }
+      const maxPartySize = Number(invitation.maxPartySize);
+      if (!Number.isInteger(guestCount) || guestCount < 1 || guestCount > maxPartySize) {
+        showStatus("This invitation allows a party size from 1 to " + maxPartySize + ".", "error");
+        return;
+      }
+      const responses = invitation.events.map((item, index) => {
+        const answer = document.querySelector('input[name="event-' + index + '"]:checked');
+        return { eventId:item.id, response:answer?.value || "" };
+      });
+      if (responses.some((item) => !["yes","no","maybe"].includes(item.response))) {
+        showStatus("Please choose an answer for every event.", "error");
+        return;
+      }
+      submitting = true;
+      $("submit").disabled = true;
+      $("submit").textContent = "Sending…";
+      try {
+        await postJson("/api/rsvp", {
+          invitationToken,
+          guestName,
+          guestCount,
+          note:$("guest-note").value.trim(),
+          responses,
+        });
+        $("rsvp-section").classList.add("hidden");
+        $("success-view").classList.remove("hidden");
+        showStatus("Your RSVP has been sent.", "success");
+      } catch (error) {
+        const messages = {
+          invitation_not_found:"This invitation link has expired or has been revoked. Please contact the hosts.",
+          too_many_requests:"Too many attempts have been made. Please try again later.",
+          invalid_event_selection:"One or more event choices are no longer available. Please reopen your invitation.",
+          invalid_guest_count:"The party size is above the limit for this invitation. Please correct it or contact the hosts.",
+        };
+        showStatus(messages[error.message] || "We could not submit your RSVP right now. Please try again later.", "error");
+      } finally {
+        submitting = false;
+        $("submit").disabled = false;
+        $("submit").textContent = "Send my RSVP";
+      }
+    });
+
+    async function start() {
+      invitationToken = tokenFromHash();
+      if (!invitationToken) {
+        showStatus("This invitation link is incomplete. Please ask the hosts to send you a new link.", "error");
+        return;
+      }
+      try {
+        const data = await postJson("/api/invitation", { invitationToken });
+        renderInvitation(data);
+      } catch (error) {
+        const messages = {
+          invitation_not_found:"This invitation link is invalid, expired or has been revoked. Please contact the hosts.",
+          invitation_service_not_configured:"Online invitations are not active on this website yet.",
+        };
+        showStatus(messages[error.message] || "We could not load this invitation. Please try again later.", "error");
+      }
+    }
+    start();
+  </script>
+</body>
+</html>

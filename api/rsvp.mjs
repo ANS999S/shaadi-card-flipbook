@@ -1,4 +1,5 @@
 import { createHash, createHmac } from "node:crypto";
+import { isIP } from "node:net";
 import { validateRsvpPayload } from "../lib/rsvp-validation.mjs";
 
 const NO_STORE = {
@@ -43,8 +44,14 @@ export default {
       if (databaseUrl.protocol !== "https:") throw new Error("https_required");
     } catch { return reply(503, { error: "rsvp_service_not_configured" }); }
 
-    const rawIp = (request.headers.get("x-forwarded-for") || "").split(",")[0].trim()
-      || request.headers.get("x-real-ip") || "unknown";
+    // Vercel supplies the public client IP in x-vercel-forwarded-for.
+    // Validate it before hashing; never store the raw address.
+    const forwardedIp = request.headers.get("x-vercel-forwarded-for")
+      || request.headers.get("x-forwarded-for")
+      || request.headers.get("x-real-ip")
+      || "";
+    const ipCandidate = forwardedIp.split(",")[0].trim();
+    const rawIp = isIP(ipCandidate) ? ipCandidate : "unknown";
     const ipHash = createHmac("sha256", rateLimitSecret).update(rawIp).digest("hex");
     const tokenHash = createHash("sha256").update(payload.invitationToken).digest("hex");
 
@@ -72,10 +79,12 @@ export default {
       if (response.ok && result?.status === 'submitted') return reply(201, { ok: true });
       if (response.ok && result?.status === 'rate_limited') return reply(429, { error: 'too_many_requests' });
       if (response.ok && result?.status === 'invalid_invitation') return reply(404, { error: 'invitation_not_found' });
+      if (response.ok && result?.status === 'invalid_guest_count') return reply(400, { error: 'invalid_guest_count' });
       const dbMessage = responseText.slice(0, 3_000);
       if (dbMessage.includes("rate_limited")) return reply(429, { error: "too_many_requests" });
       if (dbMessage.includes("invalid_invitation")) return reply(404, { error: "invitation_not_found" });
       if (dbMessage.includes("invalid_event")) return reply(400, { error: "invalid_event_selection" });
+      if (dbMessage.includes("invalid_guest_count")) return reply(400, { error: "invalid_guest_count" });
       if (dbMessage.includes("invalid_rsvp")) return reply(400, { error: "invalid_rsvp" });
       return reply(502, { error: "rsvp_service_unavailable" });
     } catch {

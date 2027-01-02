@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#681d31">
+  <meta name="description" content="Private wedding host portal for event setup, invitation links and RSVP tracking.">
+  <title>Host Portal — Shaadi Card Studio</title>
+  <style>
+    :root{--wine:#681d31;--gold:#b88a3f;--cream:#fffaf1;--ink:#38262b;--muted:#887a78;--line:#eadfcf;--red:#a0444b;--green:#47765e}
+    *{box-sizing:border-box}body{margin:0;background:#f8f2e8;color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+    .shell{max-width:980px;margin:0 auto;padding:18px 16px 48px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0 18px;border-bottom:1px solid var(--line)}
+    .brand{display:flex;align-items:center;gap:10px;color:var(--wine)}.mark{width:38px;height:38px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:21px}
+    .brand b{font:20px Georgia,serif;font-weight:500}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:.18em}
+    a{color:var(--wine)}button,input,textarea,select{font:inherit}button{cursor:pointer}.primary,.secondary,.danger{border-radius:9px;padding:10px 14px;font-size:12px;font-weight:750;border:1px solid var(--wine);min-height:40px}
+    .primary{background:var(--wine);color:#fff9ef}.secondary{background:white;color:var(--wine);border-color:#dfd0b9}.danger{background:#fff7f6;color:var(--red);border-color:#efd6d6}
+    button:disabled{opacity:.5;cursor:not-allowed}.hero{padding:27px 24px;margin:22px 0;background:linear-gradient(115deg,#f8efe1,#ead7b8);border:1px solid #e6d4b8;border-radius:16px}
+    .eyebrow{font-size:10px;letter-spacing:.18em;font-weight:800;color:#a47a3d;margin:0 0 7px}.hero h1{font:500 clamp(28px,5vw,39px)/1.1 Georgia,serif;margin:0;color:#4a2931}
+    .hero p:last-child{font-size:12px;color:#75615a;line-height:1.6;margin:11px 0 0;max-width:680px}
+    .panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;margin:14px 0;box-shadow:0 6px 20px #563a240a}
+    .panel h2{font:500 23px Georgia,serif;color:#4a2931;margin:0 0 14px}.panel h3{font:18px Georgia,serif;color:#4a2931;margin:0 0 10px}
+    .muted{color:var(--muted);font-size:11px;line-height:1.6}.status{border-radius:9px;padding:10px 12px;background:#f5f0e7;color:#665a53;font-size:12px;line-height:1.5;margin:12px 0}
+    .status.error{background:#fff0ef;color:#933d46}.status.success{background:#eef6ef;color:#3e704f}.hidden{display:none!important}
+    .row{display:flex;gap:10px;align-items:end;flex-wrap:wrap}.row>*{flex:1;min-width:170px}.field{display:flex;flex-direction:column;gap:6px;margin:10px 0;min-width:0}
+    .field span{font-size:11px;font-weight:750;color:#6d5c5a}.field input,.field textarea,.field select{width:100%;border:1px solid #e7ddcf;border-radius:8px;padding:10px;background:#fffdf9;color:#4c3a38;font-size:13px;outline:none}
+    .field textarea{min-height:78px;resize:vertical}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--gold);box-shadow:0 0 0 3px #d9bb7b22}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.full{grid-column:1/-1}
+    .list{display:grid;gap:9px}.item{border:1px solid #eee5d8;border-radius:10px;padding:12px;display:flex;justify-content:space-between;align-items:center;gap:12px;background:#fffdf9}
+    .item strong{font:15px Georgia,serif;color:#4a2931;display:block}.item small{font-size:10px;color:var(--muted);display:block;line-height:1.5;margin-top:3px}
+    .checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.check{display:flex;gap:8px;align-items:flex-start;border:1px solid #eee5d8;border-radius:8px;padding:10px;font-size:11px;color:#655752;background:#fffdf9}.check input{margin-top:2px;accent-color:var(--wine)}
+    .table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:11px;min-width:520px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid #eee5d8;vertical-align:top}th{color:#8e786c;font-size:10px;text-transform:uppercase;letter-spacing:.06em}
+    .latest{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.latest input{flex:1;min-width:220px;border:1px solid #e7ddcf;border-radius:8px;padding:10px;font-size:11px;background:#fffdf9}
+    .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.top-actions{display:flex;gap:7px;align-items:center}.top-actions button{min-height:34px;padding:7px 10px}
+    .foot{font-size:10px;color:#9a8b81;line-height:1.6;margin:24px 2px}
+    @media(max-width:620px){.shell{padding:12px 10px 35px}.hero{padding:22px 17px}.panel{padding:15px}.form-grid{grid-template-columns:1fr}.full{grid-column:auto}.checks{grid-template-columns:1fr}.item{align-items:flex-start;flex-direction:column}.item .actions{margin:0}.top{align-items:flex-start;flex-wrap:wrap}.top-actions{margin-left:auto}}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="top">
+      <div class="brand"><span class="mark">✦</span><div><b>Shaadi Card</b><small>HOST PORTAL</small></div></div>
+      <div class="top-actions"><a class="muted" href="./index.html">Invitation Studio</a><button class="secondary hidden" id="sign-out" type="button">Sign out</button></div>
+    </header>
+
+    <section class="hero">
+      <p class="eyebrow">YOUR PRIVATE WEDDING WORKSPACE</p>
+      <h1>Plan the guest experience.</h1>
+      <p>Create your wedding events, issue private invitation links and review guest responses. Guests can RSVP without creating an account.</p>
+    </section>
+
+    <div id="global-status" class="status" role="status" aria-live="polite">Connecting to the hosted service…</div>
+
+    <section id="auth-panel" class="panel hidden">
+      <p class="eyebrow">HOST ACCOUNT</p>
+      <h2>Sign in to manage your wedding</h2>
+      <p class="muted">Your host account keeps your guest list private. Use an email address you control. Do not share your password or invitation-management link.</p>
+      <form id="auth-form">
+        <label class="field"><span>Email address</span><input id="email" type="email" autocomplete="email" maxlength="254" required></label>
+        <label class="field"><span>Password</span><input id="password" type="password" autocomplete="current-password" minlength="8" maxlength="128" required></label>
+        <div class="actions"><button class="primary" type="submit">Sign in</button><button class="secondary" id="sign-up" type="button">Create account</button></div>
+      </form>
+    </section>
+
+    <section id="dashboard" class="hidden">
+      <section class="panel">
+        <div class="row"><div><p class="eyebrow">WEDDING WORKSPACE</p><h2 style="margin-bottom:4px">Your weddings</h2><p class="muted" id="signed-in-as"></p></div>
+          <label class="field"><span>Choose wedding</span><select id="wedding-select"></select></label>
+        </div>
+        <div id="no-wedding" class="status hidden">Create your first wedding below to get started.</div>
+        <form id="wedding-form" class="hidden">
+          <h3>Create a wedding</h3>
+          <div class="form-grid">
+            <label class="field full"><span>Workspace title</span><input id="wedding-title" maxlength="100" placeholder="Our Wedding" required></label>
+            <label class="field"><span>Groom / Husband name</span><input id="groom-name" maxlength="80"></label>
+            <label class="field"><span>Bride / Wife name</span><input id="bride-name" maxlength="80"></label>
+          </div>
+          <button class="primary" type="submit">Create wedding</button>
+        </form>
+      </section>
+
+      <section id="workspace" class="hidden">
+        <section class="panel">
+          <p class="eyebrow">EVENT SCHEDULE</p><h2>Wedding events</h2>
+          <form id="event-form">
+            <div class="form-grid">
+              <label class="field"><span>Event name</span><input id="event-title" maxlength="80" placeholder="Wedding celebration" required></label>
+              <label class="field"><span>Date</span><input id="event-date" type="date" required></label>
+              <label class="field"><span>Local time</span><input id="event-time" type="time" required></label>
+              <label class="field"><span>Wedding timezone (IANA)</span><input id="event-timezone" list="timezone-list" value="Asia/Kolkata" maxlength="64" required><datalist id="timezone-list"><option value="Asia/Kolkata"></option><option value="Asia/Riyadh"></option><option value="Asia/Dubai"></option><option value="Asia/Dhaka"></option><option value="Asia/Karachi"></option><option value="Europe/Berlin"></option><option value="Europe/London"></option><option value="America/New_York"></option><option value="America/Los_Angeles"></option><option value="Asia/Singapore"></option></datalist><small class="muted">Use the timezone of the wedding venue, not the phone's current location.</small></label>
+              <label class="field"><span>Venue</span><input id="event-venue" maxlength="120" placeholder="Venue name"></label>
+              <label class="field full"><span>Address</span><input id="event-address" maxlength="300" placeholder="Full venue address"></label>
+              <label class="field full"><span>Guest note (optional)</span><textarea id="event-notes" maxlength="500" placeholder="Parking, dress code or helpful information"></textarea></label>
+            </div>
+            <button class="primary" type="submit">Add event</button>
+          </form>
+          <div id="event-list" class="list" style="margin-top:14px"></div>
+        </section>
+
+        <section class="panel">
+          <p class="eyebrow">PRIVATE SHARING</p><h2>Create an invitation link</h2>
+          <p class="muted">Choose exactly which events this link includes. The raw invitation token is shown only once; the database stores its hash.</p>
+          <div id="event-selection" class="checks"></div>
+          <label class="field"><span>Maximum party size for this link</span><input id="max-party-size" type="number" min="1" max="20" value="1" required><small class="muted">Set how many people may be included in this guest reply (1–20).</small></label>
+          <label class="field"><span>Link expiry (optional)</span><input id="link-expiry" type="datetime-local"></label>
+          <button class="primary" id="create-link" type="button">Generate guest link</button>
+          <div id="latest-link-wrap" class="hidden" style="margin-top:14px">
+            <label class="field"><span>New guest invitation link</span><input id="latest-link" readonly></label>
+            <div class="actions"><button class="secondary" id="copy-link" type="button">Copy link</button><a class="primary" id="open-link" target="_blank" rel="noopener noreferrer">Open guest page</a></div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <p class="eyebrow">LINK CONTROL</p><h2>Issued invitations</h2>
+          <div id="link-list" class="list"><p class="muted">No invitation links yet.</p></div>
+        </section>
+
+        <section class="panel">
+          <div class="row"><div><p class="eyebrow">LIVE RESPONSE OVERVIEW</p><h2>Guest RSVPs</h2><p class="muted">Only the signed-in wedding owner can read these responses.</p></div><div class="actions"><button id="refresh-rsvps" class="secondary" type="button">Refresh</button><button id="export-rsvps" class="secondary" type="button">Export CSV</button></div></div>
+          <div id="rsvp-summary" class="status">No responses loaded yet.</div>
+          <div class="table-wrap"><table><thead><tr><th>Guest</th><th>Party</th><th>Event responses</th><th>Submitted</th></tr></thead><tbody id="rsvp-rows"><tr><td colspan="4">No responses yet.</td></tr></tbody></table></div>
+        </section>
+      </section>
+    </section>
+    <p class="foot">Privacy note: this portal is designed for the Vercel-hosted app. Never paste a Supabase secret key into this page or a browser. Keep guest information private and export only what your wedding team needs.</p>
+  </main>
+
+  <script type="module">
+    import { eventTimeToIso, formatEventDate, formatEventTime } from "./lib/event-time.mjs";
+    const $ = (id) => document.getElementById(id);
+    const state = { client: null, session: null, weddingId: null, weddings: [], events: [], rsvps: [], answers: [] };
+    const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+
+    function status(message, type = "info") {
+      const el = $("global-status");
+      el.textContent = message;
+      el.className = "status" + (type === "error" ? " error" : type === "success" ? " success" : "");
+    }
+    function make(tag, className, value) {
+      const el = document.createElement(tag);
+      if (className) el.className = className;
+      if (value !== undefined) el.textContent = String(value);
+      return el;
+    }
+    function formattedDate(value, timeZone = "Asia/Kolkata") {
+      return formatEventDate(value, timeZone) + " · " + formatEventTime(value, timeZone);
+    }
+    function csvCell(value) {
+      let text = String(value ?? "");
+      // Prevent guest-controlled cells from being interpreted as spreadsheet formulas.
+      if (/^[\\s]*[=+@]/.test(text) || /^[\\s]*-/.test(text)) text = "'" + text;
+      return '"' + text.replaceAll('"', '""') + '"';
+    }
+    async function hostApi(path, method, body) {
+      const token = state.session?.access_token;
+      const response = await fetch(path, {
+        method,
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: "Bearer " + token,
+        },
+        body: JSON.stringify(body),
+        cache: "no-store",
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(result.error || "The request could not be completed.");
+      return result;
+    }
+
+    function showAuth() {
+      $("auth-panel").classList.remove("hidden");
+      $("dashboard").classList.add("hidden");
+      $("sign-out").classList.add("hidden");
+    }
+    function showDashboard() {
+      $("auth-panel").classList.add("hidden");
+      $("dashboard").classList.remove("hidden");
+      $("sign-out").classList.remove("hidden");
+      $("signed-in-as").textContent = state.session?.user?.email || "Signed in";
+    }
+
+    async function loadWeddings(preferredId = state.weddingId) {
+      const { data, error } = await state.client.from("weddings")
+        .select("id,title,groom_name,bride_name,created_at")
+        .order("created_at", { ascending: false });
+      if (error) throw error;
+      state.weddings = data || [];
+      const select = $("wedding-select");
+      select.replaceChildren();
+      for (const wedding of state.weddings) {
+        const option = make("option", "", wedding.title);
+        option.value = wedding.id;
+        select.append(option);
+      }
+      $("no-wedding").classList.toggle("hidden", state.weddings.length > 0);
+      $("wedding-form").classList.toggle("hidden", state.weddings.length > 0);
+      $("workspace").classList.toggle("hidden", state.weddings.length === 0);
+      if (!state.weddings.length) {
+        state.weddingId = null;
+        return;
+      }
+      const selected = state.weddings.some((w) => w.id === preferredId) ? preferredId : state.weddings[0].id;
+      state.weddingId = selected;
+      select.value = selected;
+      await loadWorkspace();
+    }
+
+    async function loadEvents() {
+      const { data, error } = await state.client.from("wedding_events")
+        .select("id,title,starts_at,time_zone,venue,address,notes,sort_order")
+        .eq("wedding_id", state.weddingId)
+        .order("sort_order", { ascending: true })
+        .order("starts_at", { ascending: true });
+      if (error) throw error;
+      state.events = data || [];
+      $("event-list").replaceChildren();
+      $("event-selection").replaceChildren();
+      if (!state.events.length) $("event-list").append(make("p", "muted", "No events have been added."));
+      for (const event of state.events) {
+        const item = make("div", "item");
+        const detail = make("div");
+        detail.append(make("strong", "", event.title));
+        detail.append(make("small", "", formattedDate(event.starts_at, event.time_zone) + (event.venue ? " · " + event.venue : "")));
+        item.append(detail);
+        $("event-list").append(item);
+
+        const label = make("label", "check");
+        const checkbox = make("input");
+        checkbox.type = "checkbox";
+        checkbox.value = event.id;
+        checkbox.checked = true;
+        const wording = make("span");
+        wording.append(make("strong", "", event.title));
+        wording.append(make("small", "", formattedDate(event.starts_at, event.time_zone)));
+        label.append(checkbox, wording);
+        $("event-selection").append(label);
+      }
+    }
+
+    async function loadLinks() {
+      const { data, error } = await state.client.from("invitation_links")
+        .select("id,event_ids,expires_at,revoked_at,created_at")
+        .eq("wedding_id", state.weddingId)
+        .order("created_at", { ascending: false });
+      if (error) throw error;
+      const root = $("link-list");
+      root.replaceChildren();
+      if (!data?.length) {
+        root.append(make("p", "muted", "No invitation links yet."));
+        return;
+      }
+      for (const link of data) {
+        const item = make("div", "item");
+        const detail = make("div");
+        const label = link.revoked_at ? "Revoked" : link.expires_at && new Date(link.expires_at) <= new Date() ? "Expired" : "Active";
+        detail.append(make("strong", "", label + " invitation"));
+        detail.append(make("small", "", (link.event_ids?.length || 0) + " event(s) · up to " + (link.max_party_size || 1) + " guest(s) · created " + formattedDate(link.created_at)));
+        if (link.expires_at) detail.append(make("small", "", "Expires " + formattedDate(link.expires_at)));
+        item.append(detail);
+        if (!link.revoked_at && (!link.expires_at || new Date(link.expires_at) > new Date())) {
+          const button = make("button", "danger", "Revoke");
+          button.type = "button";
+          button.addEventListener("click", async () => {
+            if (!confirm("Revoke this invitation link? Anyone using it will no longer be able to RSVP.")) return;
+            try {
+              await hostApi("/api/invitations", "DELETE", { invitationId: link.id });
+              status("Invitation link revoked.", "success");
+              await loadLinks();
+            } catch (error) { status(error.message, "error"); }
+          });
+          item.append(button);
+        }
+        root.append(item);
+      }
+    }
+
+    async function loadRsvps() {
+      const { data: rsvps, error } = await state.client.from("guest_rsvps")
+        .select("id,guest_name,guest_count,note,created_at")
+        .eq("wedding_id", state.weddingId)
+        .order("created_at", { ascending: false });
+      if (error) throw error;
+      state.rsvps = rsvps || [];
+      let answers = [];
+      if (state.rsvps.length) {
+        const ids = state.rsvps.map((item) => item.id);
+        const result = await state.client.from("rsvp_event_responses")
+          .select("rsvp_id,event_id,response")
+          .in("rsvp_id", ids);
+        if (result.error) throw result.error;
+        answers = result.data || [];
+      }
+      state.answers = answers;
+      const eventNames = new Map(state.events.map((event) => [event.id, event.title]));
+      const answersByRsvp = new Map();
+      for (const answer of answers) {
+        const list = answersByRsvp.get(answer.rsvp_id) || [];
+        list.push((eventNames.get(answer.event_id) || "Event") + ": " + answer.response);
+        answersByRsvp.set(answer.rsvp_id, list);
+      }
+      const body = $("rsvp-rows");
+      body.replaceChildren();
+      for (const guest of state.rsvps) {
+        const tr = make("tr");
+        tr.append(make("td", "", guest.guest_name + (guest.note ? "\n" + guest.note : "")));
+        tr.append(make("td", "", guest.guest_count));
+        tr.append(make("td", "", (answersByRsvp.get(guest.id) || []).join(" · ") || "No event answers"));
+        tr.append(make("td", "", formattedDate(guest.created_at)));
+        body.append(tr);
+      }
+      if (!state.rsvps.length) {
+        const tr = make("tr"); tr.append(make("td", "", "No responses yet."));
+        tr.firstChild.colSpan = 4; body.append(tr);
+      }
+      const totalPeople = state.rsvps.reduce((sum, item) => sum + Number(item.guest_count || 0), 0);
+      $("rsvp-summary").textContent = state.rsvps.length + " response(s) · " + totalPeople + " guest seat(s) declared.";
+      $("export-rsvps").disabled = state.rsvps.length === 0;
+    }
+
+    async function loadWorkspace() {
+      await loadEvents();
+      await Promise.all([loadLinks(), loadRsvps()]);
+    }
+
+    $("auth-form").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      try {
+        status("Signing in…");
+        const { data, error } = await state.client.auth.signInWithPassword({
+          email: $("email").value.trim(),
+          password: $("password").value,
+        });
+        if (error) throw error;
+        state.session = data.session;
+        showDashboard();
+        await loadWeddings();
+        status("You are signed in.", "success");
+      } catch (error) { status(error.message || "Sign-in failed.", "error"); }
+    });
+
+    $("sign-up").addEventListener("click", async () => {
+      try {
+        status("Creating your host account…");
+        const { data, error } = await state.client.auth.signUp({
+          email: $("email").value.trim(),
+          password: $("password").value,
+        });
+        if (error) throw error;
+        if (!data.session) {
+          status("Account request received. Check your email if this Supabase project requires email confirmation, then sign in.", "success");
+        } else {
+          state.session = data.session;
+          showDashboard();
+          await loadWeddings();
+          status("Host account created.", "success");
+        }
+      } catch (error) { status(error.message || "Account creation failed.", "error"); }
+    });
+
+    $("sign-out").addEventListener("click", async () => {
+      await state.client.auth.signOut();
+      state.session = null;
+      state.weddingId = null;
+      showAuth();
+      status("You have signed out.");
+    });
+
+    $("wedding-form").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      try {
+        const { data, error } = await state.client.from("weddings").insert({
+          owner_id: state.session.user.id,
+          title: $("wedding-title").value.trim(),
+          groom_name: $("groom-name").value.trim(),
+          bride_name: $("bride-name").value.trim(),
+        }).select("id").single();
+        if (error) throw error;
+        await loadWeddings(data.id);
+        status("Wedding workspace created.", "success");
+      } catch (error) { status(error.message || "Could not create the wedding.", "error"); }
+    });
+
+    $("wedding-select").addEventListener("change", async (event) => {
+      state.weddingId = event.target.value;
+      try { await loadWorkspace(); status("Wedding workspace loaded.", "success"); }
+      catch (error) { status(error.message || "Could not load the workspace.", "error"); }
+    });
+
+    $("event-form").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (!state.weddingId) return;
+      try {
+        if (state.events.length >= 8) throw new Error("This first release supports up to 8 events per invitation.");
+        const timeZone = $("event-timezone").value.trim();
+        const startsAt = eventTimeToIso($("event-date").value, $("event-time").value, timeZone);
+        const { error } = await state.client.from("wedding_events").insert({
+          wedding_id: state.weddingId,
+          title: $("event-title").value.trim(),
+          starts_at: startsAt,
+          time_zone: timeZone,
+          venue: $("event-venue").value.trim(),
+          address: $("event-address").value.trim(),
+          notes: $("event-notes").value.trim(),
+          sort_order: state.events.length,
+        });
+        if (error) throw error;
+        $("event-form").reset();
+        await loadWorkspace();
+        status("Wedding event added.", "success");
+      } catch (error) { status(error.message || "Could not add that event.", "error"); }
+    });
+
+    $("create-link").addEventListener("click", async () => {
+      try {
+        const eventIds = [...$("event-selection").querySelectorAll("input:checked")].map((input) => input.value);
+        if (!eventIds.length) throw new Error("Select at least one event for this invitation.");
+        const expiryValue = $("link-expiry").value;
+        const expiresAt = expiryValue ? new Date(expiryValue).toISOString() : null;
+        const result = await hostApi("/api/invitations", "POST", {
+          weddingId: state.weddingId,
+          eventIds,
+          expiresAt,
+          maxPartySize: Number($("max-party-size").value),
+        });
+        $("latest-link").value = result.guestUrl;
+        $("open-link").href = result.guestUrl;
+        $("latest-link-wrap").classList.remove("hidden");
+        await loadLinks();
+        status("Private guest invitation link generated. Copy it and send it only to the intended guests.", "success");
+      } catch (error) { status(error.message || "Could not create an invitation link.", "error"); }
+    });
+
+    $("copy-link").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText($("latest-link").value);
+        status("Invitation link copied.", "success");
+      } catch {
+        $("latest-link").select();
+        status("Select the invitation link and copy it from the text field.");
+      }
+    });
+
+    $("refresh-rsvps").addEventListener("click", async () => {
+      try { await loadRsvps(); status("RSVP list refreshed.", "success"); }
+      catch (error) { status(error.message || "Could not refresh RSVPs.", "error"); }
+    });
+
+    $("export-rsvps").addEventListener("click", () => {
+      const eventNames = new Map(state.events.map((event) => [event.id, event.title]));
+      const headings = ["Guest name", "Party count", "Note", "Submitted", ...state.events.map((event) => event.title)];
+      const rows = state.rsvps.map((guest) => {
+        const answers = state.answers.filter((answer) => answer.rsvp_id === guest.id);
+        const byEvent = new Map(answers.map((answer) => [answer.event_id, answer.response]));
+        return [guest.guest_name, guest.guest_count, guest.note || "", guest.created_at, ...state.events.map((event) => byEvent.get(event.id) || "")];
+      });
+      const csv = [headings, ...rows].map((row) => row.map(csvCell).join(",")).join("\r\n");
+      const url = URL.createObjectURL(new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8" }));
+      const anchor = make("a");
+      anchor.href = url;
+      anchor.download = "shaadi-card-rsvp-export.csv";
+      anchor.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1200);
+    });
+
+    async function start() {
+      try {
+        const response = await fetch("/api/config", { cache: "no-store" });
+        const config = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error("The hosted service is not configured on this domain yet. Open the Vercel deployment after setup.");
+        if (!config.supabaseUrl || !config.publishableKey) throw new Error("The host portal configuration is incomplete.");
+        const { createClient } = await import("https://esm.sh/@supabase/supabase-js@2");
+        state.client = createClient(config.supabaseUrl, config.publishableKey, {
+          auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true },
+        });
+        const { data, error } = await state.client.auth.getSession();
+        if (error) throw error;
+        state.session = data.session;
+        if (state.session) {
+          showDashboard();
+          await loadWeddings();
+          status("Host portal connected.", "success");
+        } else {
+          showAuth();
+          status("Sign in or create a host account to continue.");
+        }
+        state.client.auth.onAuthStateChange((_event, session) => {
+          state.session = session;
+          if (!session) {
+            showAuth();
+          } else {
+            showDashboard();
+          }
+        });
+      } catch (error) {
+        status(error.message || "Could not connect to the host service.", "error");
+      }
+    }
+    $("export-rsvps").disabled = true;
+    start();
+  </script>
+</body>
+</html>
