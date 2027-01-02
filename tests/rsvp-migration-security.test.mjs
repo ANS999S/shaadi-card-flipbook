@@ -17,6 +17,7 @@ test("invitation links enforce a bounded guest party size", () => {
   assert.match(migration, /p_max_party_size is null or p_max_party_size not between 1 and 20/);
   assert.match(migration, /p_guest_count > v_invite\.max_party_size/);
   assert.match(migration, /jsonb_build_object\('status', 'invalid_guest_count'\)/);
+  assert.match(migration, /jsonb_array_length\(p_responses\) <> cardinality\(v_invite\.event_ids\)/);
 });
 
 test("host invitation creation checks the signed-in owner and selected event ownership", () => {
