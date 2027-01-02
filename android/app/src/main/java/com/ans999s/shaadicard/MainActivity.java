@@ -18,6 +18,7 @@ import android.webkit.JavascriptInterface;
 import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
+import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
@@ -189,11 +190,16 @@ public class MainActivity extends Activity {
 
         view.setWebViewClient(new WebViewClient() {
             @Override
-            public android.webkit.WebResourceResponse shouldInterceptRequest(
+            public WebResourceResponse shouldInterceptRequest(
                 WebView target,
                 WebResourceRequest request
             ) {
-                return assetLoader.shouldInterceptRequest(request.getUrl());
+                return interceptLocalAsset(request.getUrl());
+            }
+
+            @Override
+            public WebResourceResponse shouldInterceptRequest(WebView target, String url) {
+                return interceptLocalAsset(Uri.parse(url));
             }
 
             @Override
@@ -206,6 +212,29 @@ public class MainActivity extends Activity {
                 return openExternalIfNeeded(Uri.parse(url));
             }
         });
+    }
+
+    private WebResourceResponse interceptLocalAsset(Uri uri) {
+        String path = uri.getPath();
+        // Android's MIME database does not reliably label .mjs on every supported
+        // WebView version. ES modules require a JavaScript MIME type.
+        if (path != null && path.startsWith("/assets/") && path.endsWith(".mjs")) {
+            String assetPath = path.substring("/assets/".length());
+            try {
+                return new WebResourceResponse(
+                    "text/javascript",
+                    "UTF-8",
+                    getAssets().open(assetPath)
+                );
+            } catch (Exception error) {
+                return new WebResourceResponse(
+                    "text/plain",
+                    "UTF-8",
+                    new java.io.ByteArrayInputStream(new byte[0])
+                );
+            }
+        }
+        return assetLoader.shouldInterceptRequest(uri);
     }
 
     private boolean openExternalIfNeeded(Uri uri) {
