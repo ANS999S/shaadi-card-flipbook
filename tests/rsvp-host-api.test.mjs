@@ -190,10 +190,12 @@ test("guest invitation lookup hashes the token and returns only allowed event de
     }
     assert.equal(url.pathname, "/rest/v1/wedding_events");
     assert.equal(url.searchParams.get("wedding_id"), "eq." + WEDDING_ID);
+    assert.equal(url.searchParams.get("select"), "id,title,starts_at,time_zone,venue,address,notes,sort_order");
     return okJson([{
       id: EVENT_ID,
       title: "Wedding Celebration",
-      starts_at: "2027-05-10T12:00:00Z",
+      starts_at: "2027-05-10T06:30:00Z",
+      time_zone: "Asia/Kolkata",
       venue: "Garden Hall",
       address: "Main Road",
       notes: "Welcome",
@@ -215,6 +217,7 @@ test("guest invitation lookup hashes the token and returns only allowed event de
   assert.equal(body.events.length, 1);
   assert.equal(body.events[0].id, EVENT_ID);
   assert.equal(body.events[0].venue, "Garden Hall");
+  assert.equal(body.events[0].timeZone, "Asia/Kolkata");
   assert.equal(JSON.stringify(body).includes(TOKEN), false);
 });
 
