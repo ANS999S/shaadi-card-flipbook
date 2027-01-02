@@ -45,8 +45,8 @@ Public website: https://ans999s.github.io/shaadi-card-flipbook/
 ## Important release notes
 
 - The web/PWA app is the current upgraded version.
-- The Android WebView source at `android/app/src/main/assets/index.html` has not yet been synchronized with this release. Sync it only after the web version has been checked on mobile.
-- Android APK build and app-store publishing are separate later steps. No Play Store upload is part of this release.
+- The Android WebView source is synchronized with the current 30-design studio, including the floral renderer and premium Peony Crest artwork. Android uses `WebViewAssetLoader` so local ES modules load from a secure app-assets origin.
+- The Android native bridge supports photo/backup picking, saving PNG/JSON/calendar files through the Android document picker, sharing invitation images/links, and printing the single card or four-sheet keepsake set through Android Print Framework. A CI workflow builds a debug APK artifact; this is not a signed production release and has not been published to an app store.
 - The previous three-page flipbook is preserved on branch `backup/before-template-gallery-2027-01-02`.
 
 ## Product direction
