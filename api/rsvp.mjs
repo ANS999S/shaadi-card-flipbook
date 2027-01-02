@@ -66,8 +66,13 @@ export default {
         }),
         signal: AbortSignal.timeout(8_000),
       });
-      if (response.ok) return reply(201, { ok: true });
-      const dbMessage = (await response.text()).slice(0, 3_000);
+      const responseText = await response.text();
+      let result = null;
+      try { result = JSON.parse(responseText); } catch { result = null; }
+      if (response.ok && result?.status === 'submitted') return reply(201, { ok: true });
+      if (response.ok && result?.status === 'rate_limited') return reply(429, { error: 'too_many_requests' });
+      if (response.ok && result?.status === 'invalid_invitation') return reply(404, { error: 'invitation_not_found' });
+      const dbMessage = responseText.slice(0, 3_000);
       if (dbMessage.includes("rate_limited")) return reply(429, { error: "too_many_requests" });
       if (dbMessage.includes("invalid_invitation")) return reply(404, { error: "invitation_not_found" });
       if (dbMessage.includes("invalid_event")) return reply(400, { error: "invalid_event_selection" });
