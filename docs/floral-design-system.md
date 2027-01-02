@@ -57,3 +57,10 @@ Do not copy a competitor's card, download its decorative artwork for reuse, or r
 ## Next visual improvements
 
 The next design pass should focus on high-resolution watercolor-like textures, better font pairing and line spacing, alternate layouts for long regional-language names, and a matching stationery suite. Add each improvement only after checking that names, dates, venue information and print-safe margins remain readable.
+
+
+## Premium raster artwork pilot
+
+The Peony Crest front artwork now uses a separately generated watercolor-style raster background with an intentionally blank center. Invitation wording, names, date and venue remain app-rendered SVG text so they stay editable and correctly localized. The raster artwork is served from the app's own GitHub Pages origin, included in the service-worker shell, and used by the same card renderer for gallery, editor and export.
+
+This is the first visual pilot, not a claim that all 30 designs already have 30 separate generated backgrounds. The other 29 continue using their original individual vector compositions while the premium artwork collection is expanded and checked one by one. Generated imagery reduces the risk of reusing a competitor's artwork, but does not itself guarantee that every use is free of third-party rights claims; each image still needs an originality and licensing review before commercial rollout.
