@@ -86,6 +86,7 @@
               <label class="field"><span>Event name</span><input id="event-title" maxlength="80" placeholder="Wedding celebration" required></label>
               <label class="field"><span>Date</span><input id="event-date" type="date" required></label>
               <label class="field"><span>Local time</span><input id="event-time" type="time" required></label>
+              <label class="field"><span>Wedding timezone (IANA)</span><input id="event-timezone" list="timezone-list" value="Asia/Kolkata" maxlength="64" required><datalist id="timezone-list"><option value="Asia/Kolkata"></option><option value="Asia/Riyadh"></option><option value="Asia/Dubai"></option><option value="Asia/Dhaka"></option><option value="Asia/Karachi"></option><option value="Europe/Berlin"></option><option value="Europe/London"></option><option value="America/New_York"></option><option value="America/Los_Angeles"></option><option value="Asia/Singapore"></option></datalist><small class="muted">Use the timezone of the wedding venue, not the phone's current location.</small></label>
               <label class="field"><span>Venue</span><input id="event-venue" maxlength="120" placeholder="Venue name"></label>
               <label class="field full"><span>Address</span><input id="event-address" maxlength="300" placeholder="Full venue address"></label>
               <label class="field full"><span>Guest note (optional)</span><textarea id="event-notes" maxlength="500" placeholder="Parking, dress code or helpful information"></textarea></label>
@@ -139,9 +140,44 @@
       if (value !== undefined) el.textContent = String(value);
       return el;
     }
-    function formattedDate(value) {
+    function formattedDate(value, timeZone = "Asia/Kolkata") {
       const date = new Date(value);
-      return Number.isNaN(date.getTime()) ? "Date to be confirmed" : new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short" }).format(date);
+      if (Number.isNaN(date.getTime())) return "Date to be confirmed";
+      return new Intl.DateTimeFormat(undefined, {
+        weekday: "short", year: "numeric", month: "short", day: "numeric",
+        hour: "numeric", minute: "2-digit", timeZoneName: "short", timeZone,
+      }).format(date);
+    }
+    function eventTimeToIso(dateValue, timeValue, timeZone) {
+      const dateParts = /^(\\d{4})-(\\d{2})-(\\d{2})$/.exec(dateValue);
+      const timeParts = /^(\\d{2}):(\\d{2})$/.exec(timeValue);
+      if (!dateParts || !timeParts) throw new Error("Choose a valid event date and local time.");
+      const target = [
+        Number(dateParts[1]), Number(dateParts[2]), Number(dateParts[3]),
+        Number(timeParts[1]), Number(timeParts[2]), 0,
+      ];
+      const targetUtc = Date.UTC(target[0], target[1] - 1, target[2], target[3], target[4], target[5]);
+      const formatter = new Intl.DateTimeFormat("en-GB", {
+        timeZone, year: "numeric", month: "2-digit", day: "2-digit",
+        hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23",
+      });
+      const readParts = (date) => {
+        const parts = Object.fromEntries(formatter.formatToParts(date).map((part) => [part.type, part.value]));
+        return [Number(parts.year), Number(parts.month), Number(parts.day), Number(parts.hour), Number(parts.minute), Number(parts.second)];
+      };
+      let guess = targetUtc;
+      for (let attempt = 0; attempt < 4; attempt += 1) {
+        const local = readParts(new Date(guess));
+        const representedUtc = Date.UTC(local[0], local[1] - 1, local[2], local[3], local[4], local[5]);
+        const difference = targetUtc - representedUtc;
+        if (difference === 0) break;
+        guess += difference;
+      }
+      const verified = readParts(new Date(guess));
+      if (verified.some((part, index) => part !== target[index])) {
+        throw new Error("That local time is not valid in this timezone (it may fall in a daylight-saving clock change). Choose another time.");
+      }
+      return new Date(guess).toISOString();
     }
     function csvCell(value) {
       let text = String(value ?? "");
@@ -205,7 +241,7 @@
 
     async function loadEvents() {
       const { data, error } = await state.client.from("wedding_events")
-        .select("id,title,starts_at,venue,address,notes,sort_order")
+        .select("id,title,starts_at,time_zone,venue,address,notes,sort_order")
         .eq("wedding_id", state.weddingId)
         .order("sort_order", { ascending: true })
         .order("starts_at", { ascending: true });
@@ -218,7 +254,7 @@
         const item = make("div", "item");
         const detail = make("div");
         detail.append(make("strong", "", event.title));
-        detail.append(make("small", "", formattedDate(event.starts_at) + (event.venue ? " · " + event.venue : "")));
+        detail.append(make("small", "", formattedDate(event.starts_at, event.time_zone) + (event.venue ? " · " + event.venue : "")));
         item.append(detail);
         $("event-list").append(item);
 
@@ -229,7 +265,7 @@
         checkbox.checked = true;
         const wording = make("span");
         wording.append(make("strong", "", event.title));
-        wording.append(make("small", "", formattedDate(event.starts_at)));
+        wording.append(make("small", "", formattedDate(event.starts_at, event.time_zone)));
         label.append(checkbox, wording);
         $("event-selection").append(label);
       }
@@ -389,12 +425,13 @@
       if (!state.weddingId) return;
       try {
         if (state.events.length >= 8) throw new Error("This first release supports up to 8 events per invitation.");
-        const startsAt = new Date($("event-date").value + "T" + $("event-time").value);
-        if (!Number.isFinite(startsAt.getTime())) throw new Error("Choose a valid event date and time.");
+        const timeZone = $("event-timezone").value.trim();
+        const startsAt = eventTimeToIso($("event-date").value, $("event-time").value, timeZone);
         const { error } = await state.client.from("wedding_events").insert({
           wedding_id: state.weddingId,
           title: $("event-title").value.trim(),
-          starts_at: startsAt.toISOString(),
+          starts_at: startsAt,
+          time_zone: timeZone,
           venue: $("event-venue").value.trim(),
           address: $("event-address").value.trim(),
           notes: $("event-notes").value.trim(),
