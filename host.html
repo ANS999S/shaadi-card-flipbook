@@ -99,6 +99,7 @@
           <p class="eyebrow">PRIVATE SHARING</p><h2>Create an invitation link</h2>
           <p class="muted">Choose exactly which events this link includes. The raw invitation token is shown only once; the database stores its hash.</p>
           <div id="event-selection" class="checks"></div>
+          <label class="field"><span>Maximum party size for this link</span><input id="max-party-size" type="number" min="1" max="20" value="1" required><small class="muted">Set how many people may be included in this guest reply (1–20).</small></label>
           <label class="field"><span>Link expiry (optional)</span><input id="link-expiry" type="datetime-local"></label>
           <button class="primary" id="create-link" type="button">Generate guest link</button>
           <div id="latest-link-wrap" class="hidden" style="margin-top:14px">
@@ -249,7 +250,7 @@
         const detail = make("div");
         const label = link.revoked_at ? "Revoked" : link.expires_at && new Date(link.expires_at) <= new Date() ? "Expired" : "Active";
         detail.append(make("strong", "", label + " invitation"));
-        detail.append(make("small", "", (link.event_ids?.length || 0) + " event(s) · created " + formattedDate(link.created_at)));
+        detail.append(make("small", "", (link.event_ids?.length || 0) + " event(s) · up to " + (link.max_party_size || 1) + " guest(s) · created " + formattedDate(link.created_at)));
         if (link.expires_at) detail.append(make("small", "", "Expires " + formattedDate(link.expires_at)));
         item.append(detail);
         if (!link.revoked_at && (!link.expires_at || new Date(link.expires_at) > new Date())) {
@@ -414,6 +415,7 @@
           weddingId: state.weddingId,
           eventIds,
           expiresAt,
+          maxPartySize: Number($("max-party-size").value),
         });
         $("latest-link").value = result.guestUrl;
         $("open-link").href = result.guestUrl;
