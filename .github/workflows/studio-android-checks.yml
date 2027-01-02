@@ -1,4 +1,5 @@
 name: Studio and Android checks
+# CI uses the maintained Android SDK setup action; legacy SDK tools are not installed.
 
 on:
   push:
