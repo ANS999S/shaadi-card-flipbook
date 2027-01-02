@@ -54,12 +54,19 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Create print-ready PDF from the live invitation renderer
         run: node scripts/create_pdf.mjs
-      - name: Upload APK and PDF
+      - name: Upload signed release APK
+        if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: Shaadi-Card-App-and-PDF
-          path: |
-            android/app/build/outputs/apk/release/app-release.apk
-            dist/Shaadi-Card-Invitation.pdf
+          name: Shaadi-Card-Studio-release-apk
+          path: android/app/build/outputs/apk/release/app-release.apk
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Upload print-ready invitation PDF
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Shaadi-Card-Invitation-PDF
+          path: dist/Shaadi-Card-Invitation.pdf
           if-no-files-found: error
           retention-days: 14
