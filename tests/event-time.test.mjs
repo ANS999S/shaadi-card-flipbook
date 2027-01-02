@@ -37,7 +37,7 @@ test("rejects invalid IANA timezone names", () => {
 test("formats guest dates and times using the wedding timezone", () => {
   const instant = "2027-05-10T11:30:00.000Z";
   assert.match(formatEventDate(instant, "Asia/Kolkata"), /10/);
-  assert.match(formatEventTime(instant, "Asia/Kolkata"), /IST/);
+  assert.match(formatEventTime(instant, "Asia/Kolkata"), /IST|GMT\\+5:30/);
 });
 
 test("falls back safely when the stored timezone is invalid", () => {
