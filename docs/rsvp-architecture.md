@@ -36,7 +36,7 @@ Apply both migrations in order to a new Supabase project: `supabase/migrations/2
 
 Invitation tokens should be generated on a trusted server using 32 random bytes (base64url encoding), and only the SHA-256 hash should be saved in the database. The database keeps the hashed token, not the original bearer token.
 
-The RSVP endpoint accepts a maximum of eight event responses, a host-configured party size (1–20) and a note of at most 500 characters. The party-size cap is stored on the invitation link and enforced again inside the database RPC, not only in the guest browser. It limits each hashed IP to eight submissions per hour. This is a baseline abuse control, not a substitute for monitoring, a bot challenge and database-policy tests before a public launch.
+The RSVP endpoint accepts a maximum of eight event responses, a host-configured party size (1–20) and a note of at most 500 characters. Events retain the venue's IANA timezone; hosts enter local venue time and guests see the same local time even when they open the link abroad. The party-size cap is stored on the invitation link and enforced again inside the database RPC, not only in the guest browser. It limits each hashed IP to eight submissions per hour. This is a baseline abuse control, not a substitute for monitoring, a bot challenge and database-policy tests before a public launch.
 
 ## Vercel deployment
 
