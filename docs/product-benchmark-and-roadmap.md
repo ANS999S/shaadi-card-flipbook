@@ -24,7 +24,7 @@ Do not try to win by copying every feature at once. The strongest product story 
 1. **Design once, use everywhere.** The same names, event schedule, colour system and artwork should power the digital invitation, guest page, QR insert and print sheets.
 2. **Mobile-first creation.** Keep editing clear on smaller Android screens, with no account required for basic card creation and local saving as the default.
 3. **Regional-language support.** Continue English, Hindi and Bengali, then add carefully tested scripts and right-to-left layouts rather than machine-translated text that may render incorrectly.
-4. **Multi-event guest experience.** Guests should see only the events they are invited to, and hosts should understand attendance event by event.
+4. **Multi-event guest experience.** Guests should see only the events they are invited to, and hosts should understand attendance event by event. Preserve each venue's IANA timezone so an invitation created abroad still shows the wedding's local time.
 5. **Physical keepsake output.** Provide accurate print dimensions, safe margins, bleed/crop guidance, fold lines, paper recommendations and test-print warnings. A paper sleeve must never be marketed as a rigid manufactured box.
 6. **Privacy by default.** Do not put guest lists, RSVP records or secret API keys in public URLs or browser storage. Give hosts a way to export and eventually delete their data.
 
