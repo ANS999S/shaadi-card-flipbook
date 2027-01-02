@@ -11,6 +11,10 @@ android {
     namespace 'com.ans999s.shaadicard'
     compileSdk 35
 
+    buildFeatures {
+        buildConfig true
+    }
+
     defaultConfig {
         applicationId 'com.ans999s.shaadicard.installfix'
         minSdk 23
