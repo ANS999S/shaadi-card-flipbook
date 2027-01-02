@@ -1,7 +1,8 @@
-const CACHE_NAME = "shaadi-card-studio-v11";
+const CACHE_NAME = "shaadi-card-studio-v12";
 const APP_SHELL = [
   "./",
   "./index.html",
+  "./lib/floral-art.mjs",
   "./host.html",
   "./guest.html",
   "./manifest.webmanifest",
