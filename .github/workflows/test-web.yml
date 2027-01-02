@@ -56,7 +56,7 @@ jobs:
           missing = [key for key in required_ids if key not in parser.ids]
           assert not missing, f"Missing required UI elements: {missing}"
 
-          scripts = re.findall(r'<script type="module">([\\s\\S]*?)</script>', html)
+          scripts = re.findall(r'<script type="module">([\s\S]*?)</script>', html)
           assert len(scripts) == 1, "Expected exactly one inline application module"
           Path("/tmp/shaadi-card-app.mjs").write_text(scripts[0], encoding="utf-8")
           assert Path("lib/floral-art.mjs").is_file(), "Missing shared floral SVG renderer"
