@@ -57,3 +57,9 @@ Do not copy a competitor's card, download its decorative artwork for reuse, or r
 ## Next visual improvements
 
 The next design pass should focus on high-resolution watercolor-like textures, better font pairing and line spacing, alternate layouts for long regional-language names, and a matching stationery suite. Add each improvement only after checking that names, dates, venue information and print-safe margins remain readable.
+
+
+
+## Premium Peony Crest cover pilot
+
+The first card now uses a new, original botanical SVG composition: oversized layered peonies, roses, leafy side garlands, delicate gold branches and a deliberately open center for editable invitation text. It renders in the same card SVG pipeline as the gallery, editor and image export. The other 29 cards retain their own individual vector artwork while the premium visual system is reviewed and expanded. A generated raster mood-board sample was created during exploration, but it is not being represented as a deployed or print-ready asset. AI-generated images do not automatically guarantee freedom from every third-party rights claim; production artwork still needs originality and licensing review. The current premium SVG is resolution-independent and is the safer asset for screen testing and print-layout checks.
