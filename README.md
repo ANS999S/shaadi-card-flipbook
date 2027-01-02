@@ -6,7 +6,7 @@ A responsive, installable wedding invitation designer built as a lightweight web
 
 Public website: https://ans999s.github.io/shaadi-card-flipbook/
 
-- 30 editable invitation designs in the first collection.
+- 30 editable invitation designs with original flower-only botanical SVG artwork: distinct peony, rose, wildflower, jasmine, lily, orchid, eucalyptus, marigold and other floral layouts. Every design keeps a clear, editable centre for names and wedding details.
 - Search and category filters: Royal, Floral, Modern, Classic, Traditional and Minimal.
 - Live editor for Groom/Husband name, Bride/Wife name, message and up to eight separate wedding events, each with its own date, time, venue, address and note.
 - Invitation-card wording in English, Hindi and Bengali, including localized date and time labels.
@@ -28,6 +28,7 @@ Public website: https://ans999s.github.io/shaadi-card-flipbook/
 - `host.html` — Supabase-authenticated wedding workspace, event manager, invitation-link controls and owner RSVP dashboard.
 - `guest.html` — private, no-login guest invitation and RSVP form.
 - `lib/event-time.mjs` — venue-timezone conversion and display helpers.
+- `lib/floral-art.mjs` — original vector flower, leaf and botanical layout engine for all 30 invitation designs.
 - `api/config.mjs`, `api/invitation.mjs`, `api/invitations.mjs`, `api/rsvp.mjs` — safe public config, invitation lookup, host link issue/revoke and RSVP submission handlers.
 - `supabase/migrations/` — host-owned wedding/event tables, private RSVP storage, owner-level row security and secure invitation management functions.
 - `docs/product-benchmark-and-roadmap.md` — competitive platform benchmark and phased product direction.
