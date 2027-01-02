@@ -8,7 +8,7 @@ Public website: https://ans999s.github.io/shaadi-card-flipbook/
 
 - 30 editable invitation designs in the first collection.
 - Search and category filters: Royal, Floral, Modern, Classic, Traditional and Minimal.
-- Live editor for Groom/Husband name, Bride/Wife name, wedding date, wedding time, venue, address and message.
+- Live editor for Groom/Husband name, Bride/Wife name, message and up to eight separate wedding events, each with its own date, time, venue, address and note.
 - Invitation-card wording in English, Hindi and Bengali, including localized date and time labels.
 - Private couple-photo upload with in-browser compression, circular portrait crop, zoom and position controls.
 - Ten selectable colour themes that can be applied to any invitation design.
@@ -16,12 +16,19 @@ Public website: https://ans999s.github.io/shaadi-card-flipbook/
 - Mark favourite designs and browse them in a dedicated Favourites shelf.
 - Export and import a portable JSON backup of saved cards, favourites, selected themes and compressed couple photos; imports merge with the current device collection.
 - Keyboard-visible focus states and reduced-motion support for more accessible use.
-- Export a 1600 × 2240 PNG, share the image where the browser supports file sharing, create a guest-view link, download a calendar event, open the venue in Maps, or print/save as PDF.
+- Export a 1600 × 2240 PNG, share the image where the browser supports file sharing, create a guest-view link, download an .ics calendar containing all dated events, open an event venue in Maps, or print/save as PDF.
+- Preview and print a four-layer keepsake set: foldable outer sleeve, front cover, event schedule and closing page. The sleeve is a paper wrap, not a rigid manufactured box.
 - Guest-view links encode names and event details in the URL fragment and do not include photos. Anyone with the link can view those details.
 - PWA installation support and an offline app shell after the first successful load.
-- No sign-in or server-side storage: saved card details remain in the browser's local storage.
+- The current GitHub Pages web release still saves invitations locally in the browser and does not collect online RSVPs.
+- A Vercel RSVP API and Supabase multi-event/RLS migration are now in the repository as an implementation scaffold. They are not live until a Vercel project, Supabase database and server-side environment variables are configured.
 
 ## Main files
+
+- `api/rsvp.mjs` — Vercel server-side RSVP submission endpoint (requires environment configuration).
+- `supabase/migrations/` — host-owned wedding/event tables, private RSVP storage and row-level security policies.
+- `docs/print-and-box-set.md` — print setup and sleeve assembly guide.
+- `docs/rsvp-architecture.md` — RSVP security and deployment setup.
 
 - `index.html` — app interface, template catalogue, live SVG renderer and editor logic.
 - `sw.js` — service worker and offline cache.
