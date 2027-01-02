@@ -21,12 +21,16 @@ Public website: https://ans999s.github.io/shaadi-card-flipbook/
 - Guest-view links encode names and event details in the URL fragment and do not include photos. Anyone with the link can view those details.
 - PWA installation support and an offline app shell after the first successful load.
 - The current GitHub Pages web release still saves invitations locally in the browser and does not collect online RSVPs.
-- A Vercel RSVP API and Supabase multi-event/RLS migration are now in the repository as an implementation scaffold. They are not live until a Vercel project, Supabase database and server-side environment variables are configured.
+- A host portal (`host.html`), private no-login guest RSVP page (`guest.html`), invitation issue/revoke and lookup endpoints, RSVP submission API and Supabase migrations are now in the repository. They are still an implementation branch and are not live on the public GitHub Pages site. Vercel, Supabase, environment variables, migration execution and end-to-end testing are required before launch.
 
 ## Main files
 
-- `api/rsvp.mjs` — Vercel server-side RSVP submission endpoint (requires environment configuration).
-- `supabase/migrations/` — host-owned wedding/event tables, private RSVP storage and row-level security policies.
+- `host.html` — Supabase-authenticated wedding workspace, event manager, invitation-link controls and owner RSVP dashboard.
+- `guest.html` — private, no-login guest invitation and RSVP form.
+- `api/config.mjs`, `api/invitation.mjs`, `api/invitations.mjs`, `api/rsvp.mjs` — safe public config, invitation lookup, host link issue/revoke and RSVP submission handlers.
+- `supabase/migrations/` — host-owned wedding/event tables, private RSVP storage, owner-level row security and secure invitation management functions.
+- `docs/product-benchmark-and-roadmap.md` — competitive platform benchmark and phased product direction.
+- `docs/vercel-supabase-launch-checklist.md` — hosted deployment and launch checklist.
 - `docs/print-and-box-set.md` — print setup and sleeve assembly guide.
 - `docs/rsvp-architecture.md` — RSVP security and deployment setup.
 
@@ -53,7 +57,7 @@ Shaadi Card Studio is being developed around three practical strengths: simple m
 3. **A complete guest experience:** optional shareable event pages, RSVP collection, and event details. These require a carefully designed hosted service; they are not part of the current offline-only release.
 4. **Quality and discoverability:** test on small Android screens, keyboard and screen-reader access, export reliability, page speed, and useful search/share previews.
 
-The current release does not collect online RSVPs or manage guest lists; those features require a secure backend and are planned separately.
+The current public GitHub Pages release still does not collect online RSVPs. The host portal and guest RSVP workflow are implemented on the `feat/rsvp-launch-readiness` branch but must not be advertised as live until the Vercel/Supabase setup and end-to-end security tests are complete.
 
 The goal is not to promise a search or app-store ranking. It is to earn repeat use through reliable exports, inclusive templates, fast mobile editing, clear privacy choices, and a genuinely useful guest experience.
 
