@@ -145,6 +145,15 @@ test("maps the database rate-limit response to HTTP 429", async () => {
   assert.equal((await response.json()).error, "too_many_requests");
 });
 
+test("maps an invitation party-size violation to a clear client error", async () => {
+  configureBackend();
+  globalThis.fetch = async () => new Response(JSON.stringify({ status: "invalid_guest_count" }), { status: 200 });
+
+  const response = await rsvpHandler.fetch(makeRequest());
+  assert.equal(response.status, 400);
+  assert.equal((await response.json()).error, "invalid_guest_count");
+});
+
 test("hides database failure details behind a generic service error", async () => {
   configureBackend();
   globalThis.fetch = async () => new Response("sensitive database detail", { status: 500 });
