@@ -113,10 +113,10 @@ test("host invitation creation stores only a token hash and returns the raw gues
   };
 
   const response = await invitationsHandler.fetch(request("/api/invitations", {
-    body: { weddingId: WEDDING_ID, eventIds: [EVENT_ID] },
+    body: { weddingId: WEDDING_ID, eventIds: [EVENT_ID], maxPartySize: 3 },
   }));
   assert.equal(calls, 2);
-  assert.equal(response.status, 201);
+  assert.equal(response.status, 201, "host API mock failure: " + (storedBody ? JSON.stringify(storedBody) : "no RPC payload"));
   const body = await response.json();
   assert.equal(body.ok, true);
   const url = new URL(body.guestUrl);
