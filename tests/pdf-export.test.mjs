@@ -26,4 +26,7 @@ test("PDF workflow uses the current browser-rendered invitation set", () => {
   assert.match(app, /Outer sleeve/);
   assert.match(app, /Wedding events/);
   assert.match(app, /Closing page/);
+  assert.match(workflow, /runs-on: ubuntu-24\\.04/);
+  assert.match(workflow, /name: Shaadi-Card-Studio-release-apk/);
+  assert.match(workflow, /name: Shaadi-Card-Invitation-PDF/);
 });
