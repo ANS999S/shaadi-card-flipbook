@@ -175,10 +175,11 @@ test("guest invitation lookup hashes the token and returns only allowed event de
     const url = new URL(String(input));
     if (url.pathname === "/rest/v1/invitation_links") {
       assert.equal(url.searchParams.get("token_hash"), "eq." + createHash("sha256").update(TOKEN).digest("hex"));
-      assert.equal(url.searchParams.get("select"), "wedding_id,event_ids,expires_at,revoked_at");
+      assert.equal(url.searchParams.get("select"), "wedding_id,event_ids,max_party_size,expires_at,revoked_at");
       return okJson([{
         wedding_id: WEDDING_ID,
         event_ids: [EVENT_ID],
+        max_party_size: 3,
         expires_at: null,
         revoked_at: null,
       }]);
@@ -210,6 +211,7 @@ test("guest invitation lookup hashes the token and returns only allowed event de
   assert.equal(body.title, "Our Wedding");
   assert.equal(body.groomName, "Alex");
   assert.equal(body.brideName, "Sam");
+  assert.equal(body.maxPartySize, 3);
   assert.equal(body.events.length, 1);
   assert.equal(body.events[0].id, EVENT_ID);
   assert.equal(body.events[0].venue, "Garden Hall");
@@ -221,6 +223,7 @@ test("guest invitation lookup hides unknown, expired and revoked tokens", async 
   globalThis.fetch = async () => okJson([{
     wedding_id: WEDDING_ID,
     event_ids: [EVENT_ID],
+    max_party_size: 1,
     expires_at: null,
     revoked_at: "2027-01-01T00:00:00Z",
   }]);
