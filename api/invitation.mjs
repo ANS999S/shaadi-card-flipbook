@@ -101,7 +101,7 @@ export default {
       const eventQuery = new URL("/rest/v1/wedding_events", supabaseUrl);
       eventQuery.searchParams.set("id", `in.(${invite.event_ids.join(",")})`);
       eventQuery.searchParams.set("wedding_id", `eq.${invite.wedding_id}`);
-      eventQuery.searchParams.set("select", "id,title,starts_at,venue,address,notes,sort_order");
+      eventQuery.searchParams.set("select", "id,title,starts_at,time_zone,venue,address,notes,sort_order");
       eventQuery.searchParams.set("order", "sort_order.asc,starts_at.asc");
       const eventResponse = await supabaseGet(eventQuery.toString(), supabaseUrl, secretKey);
       if (!eventResponse.ok) return reply(502, { error: "invitation_service_unavailable" });
@@ -120,6 +120,7 @@ export default {
           id: event.id,
           title: String(event.title || "").slice(0, 80),
           startsAt: event.starts_at,
+          timeZone: typeof event.time_zone === "string" ? event.time_zone : "Asia/Kolkata",
           venue: String(event.venue || "").slice(0, 120),
           address: String(event.address || "").slice(0, 300),
           note: String(event.notes || "").slice(0, 500),
