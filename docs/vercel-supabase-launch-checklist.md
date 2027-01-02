@@ -71,6 +71,7 @@ Do not paste any secret into chat, GitHub issues, source files or screenshots. D
 - Confirm one host cannot read another host's RSVPs.
 - Confirm rate limits and data-retention controls work.
 - Test host sign-up/sign-in, wedding creation, event creation, link creation and revocation with synthetic data.
+- Test an event created from a different host timezone and confirm the guest page still shows the venue's local time and timezone abbreviation.
 - Test guest lookup and RSVP submission without a guest account, including a party size above the invitation's configured cap.
 - Test owner-only dashboard and CSV export with synthetic data.
 - Confirm revoked/expired links stop both detail lookup and RSVP submission.
