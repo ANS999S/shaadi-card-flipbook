@@ -27,6 +27,10 @@ test("host invitation creation checks the signed-in owner and selected event own
   assert.match(migration, /grant execute on function public\.create_invitation_link[\s\S]*to authenticated/);
 });
 
+test("wedding event rows preserve their venue timezone", () => {
+  assert.match(migration, /add column if not exists time_zone text not null default 'Asia\\/Kolkata'/);
+});
+
 test("raw invitation token hashes and service-only RSVP execution remain protected", () => {
   assert.match(migration, /token_hash text not null unique check \(token_hash ~ '\^\[a-f0-9\]\{64\}\$'\)/);
   assert.match(migration, /grant select \(id, wedding_id, event_ids, max_party_size, expires_at, revoked_at, created_at\)/);
