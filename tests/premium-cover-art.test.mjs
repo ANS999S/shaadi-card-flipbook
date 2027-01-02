@@ -10,7 +10,7 @@ test("premium Peony Crest art is an original, self-contained botanical SVG layer
   assert.match(svg,/<radialGradient/);
   assert.match(svg,/<ellipse/);
   assert.match(svg,/<path/);
-  assert.doesNotMatch(svg,/<text|<image|<img|https?:\\/\\//i);
+  assert.doesNotMatch(svg,/<text|<image|<img|https?:/i);
 });
 
 test("premium cover has dense flowers and leaves while leaving the center open", () => {
