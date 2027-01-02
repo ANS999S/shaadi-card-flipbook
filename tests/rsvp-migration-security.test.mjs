@@ -10,7 +10,7 @@ const hostMigration = readFileSync(
   new URL("../supabase/migrations/20270102000200_host_invitation_management.sql", import.meta.url),
   "utf8",
 );
-const migration = baseMigration + "\\n" + hostMigration;
+const migration = baseMigration + "\n" + hostMigration;
 
 test("invitation links enforce a bounded guest party size", () => {
   assert.match(migration, /add column if not exists max_party_size smallint not null default 1 check \(max_party_size between 1 and 20\)/);
