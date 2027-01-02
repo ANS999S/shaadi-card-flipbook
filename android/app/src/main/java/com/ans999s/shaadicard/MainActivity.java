@@ -2,7 +2,6 @@ package com.ans999s.shaadicard;
 
 import android.app.Activity;
 import android.content.ClipData;
-import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
 import android.content.Intent;
@@ -182,7 +181,7 @@ public class MainActivity extends Activity {
                         filePathCallback = null;
                         callback.onReceiveValue(null);
                         toast("Could not open the photo or backup picker.");
-                        return false;
+                        return true;
                     }
                 }
             });
