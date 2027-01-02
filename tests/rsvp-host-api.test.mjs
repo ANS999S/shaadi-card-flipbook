@@ -77,7 +77,7 @@ test("host invitation endpoint requires the exact app origin", async () => {
   setEnv();
   const response = await invitationsHandler.fetch(request("/api/invitations", {
     origin: "https://untrusted.example",
-    body: { weddingId: WEDDING_ID, eventIds: [EVENT_ID] },
+    body: { weddingId: WEDDING_ID, eventIds: [EVENT_ID], maxPartySize: 3 },
   }));
   assert.equal(response.status, 403);
 });
@@ -107,6 +107,7 @@ test("host invitation creation stores only a token hash and returns the raw gues
     storedBody = JSON.parse(init.body);
     assert.equal(storedBody.p_wedding_id, WEDDING_ID);
     assert.deepEqual(storedBody.p_event_ids, [EVENT_ID]);
+    assert.equal(storedBody.p_max_party_size, 3);
     assert.match(storedBody.p_token_hash, /^[a-f0-9]{64}$/);
     return okJson([{ link_id: "ignored-by-handler" }]);
   };
@@ -132,6 +133,16 @@ test("host invitation creation rejects malformed or duplicate event selections",
   globalThis.fetch = async () => okJson({ id: USER_ID });
   const response = await invitationsHandler.fetch(request("/api/invitations", {
     body: { weddingId: WEDDING_ID, eventIds: [EVENT_ID, EVENT_ID] },
+  }));
+  assert.equal(response.status, 400);
+  assert.equal((await response.json()).error, "invalid_invitation_request");
+});
+
+test("host invitation creation rejects party-size limits outside 1 to 20", async () => {
+  setEnv();
+  globalThis.fetch = async () => okJson({ id: USER_ID });
+  const response = await invitationsHandler.fetch(request("/api/invitations", {
+    body: { weddingId: WEDDING_ID, eventIds: [EVENT_ID], maxPartySize: 21 },
   }));
   assert.equal(response.status, 400);
   assert.equal((await response.json()).error, "invalid_invitation_request");
