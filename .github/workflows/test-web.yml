@@ -75,6 +75,10 @@ jobs:
               "function renderFavorites()",
               "function makeInvitationUrl()",
               "function downloadCalendar()",
+              "function normalizeEvents(input,legacy={})",
+              "function openPrintStudio()",
+              "function sleeveTemplateSvg()",
+              "function eventScheduleSvg()",
               "function dateText(v,lang)",
               "const wording=",
           ):
@@ -88,5 +92,17 @@ jobs:
           PY
       - name: Check JavaScript syntax
         run: node --check /tmp/shaadi-card-app.js
+      - name: Check RSVP server modules
+        run: |
+          node --check api/rsvp.mjs
+          node --check lib/rsvp-validation.mjs
+      - name: Run RSVP validation tests
+        run: npm test
+      - name: Validate backend configuration and migration safeguards
+        run: |
+          node -e "JSON.parse(require('node:fs').readFileSync('package.json','utf8')); JSON.parse(require('node:fs').readFileSync('vercel.json','utf8'))"
+          grep -q "enable row level security" supabase/migrations/20270102000100_wedding_events_rsvp.sql
+          grep -q "grant execute on function public.submit_public_rsvp" supabase/migrations/20270102000100_wedding_events_rsvp.sql
+          grep -q "SUPABASE_SECRET_KEY" api/rsvp.mjs
       - name: Check service worker cache version
         run: grep -Eq 'shaadi-card-studio-v[0-9]+' sw.js
