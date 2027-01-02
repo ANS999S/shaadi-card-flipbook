@@ -72,7 +72,7 @@ export default {
       const tokenHash = createHash("sha256").update(parsed.token).digest("hex");
       const inviteQuery = new URL("/rest/v1/invitation_links", supabaseUrl);
       inviteQuery.searchParams.set("token_hash", `eq.${tokenHash}`);
-      inviteQuery.searchParams.set("select", "wedding_id,event_ids,expires_at,revoked_at");
+      inviteQuery.searchParams.set("select", "wedding_id,event_ids,max_party_size,expires_at,revoked_at");
       inviteQuery.searchParams.set("limit", "1");
       const inviteResponse = await supabaseGet(inviteQuery.toString(), supabaseUrl, secretKey);
       if (!inviteResponse.ok) return reply(502, { error: "invitation_service_unavailable" });
@@ -83,7 +83,8 @@ export default {
       }
       if (!UUID_RE.test(invite.wedding_id) || !Array.isArray(invite.event_ids)
         || invite.event_ids.length < 1 || invite.event_ids.length > 8
-        || !invite.event_ids.every((id) => typeof id === "string" && UUID_RE.test(id))) {
+        || !invite.event_ids.every((id) => typeof id === "string" && UUID_RE.test(id))
+        || !Number.isInteger(invite.max_party_size) || invite.max_party_size < 1 || invite.max_party_size > 20) {
         return reply(404, { error: "invitation_not_found" });
       }
 
@@ -114,6 +115,7 @@ export default {
         title: typeof wedding.title === "string" ? wedding.title.slice(0, 100) : "Wedding invitation",
         groomName: typeof wedding.groom_name === "string" ? wedding.groom_name.slice(0, 80) : "",
         brideName: typeof wedding.bride_name === "string" ? wedding.bride_name.slice(0, 80) : "",
+        maxPartySize: invite.max_party_size,
         events: events.map((event) => ({
           id: event.id,
           title: String(event.title || "").slice(0, 80),
