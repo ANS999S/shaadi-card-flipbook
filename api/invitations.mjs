@@ -103,7 +103,9 @@ export default {
 
       if (request.method === "POST") {
         const { weddingId, eventIds, expiresAt = null } = parsed.value;
-        if (typeof weddingId !== "string" || !UUID_RE.test(weddingId) || !validEventIds(eventIds)) {
+        const maxPartySize = parsed.value.maxPartySize ?? 1;
+        if (typeof weddingId !== "string" || !UUID_RE.test(weddingId) || !validEventIds(eventIds)
+          || !Number.isInteger(maxPartySize) || maxPartySize < 1 || maxPartySize > 20) {
           return reply(400, { error: "invalid_invitation_request" });
         }
         let expiry = null;
@@ -124,6 +126,7 @@ export default {
             p_token_hash: tokenHash,
             p_event_ids: eventIds,
             p_expires_at: expiry,
+            p_max_party_size: maxPartySize,
           },
           supabaseUrl,
           publishableKey,
