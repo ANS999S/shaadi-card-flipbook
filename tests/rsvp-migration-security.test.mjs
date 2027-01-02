@@ -28,7 +28,7 @@ test("host invitation creation checks the signed-in owner and selected event own
 });
 
 test("wedding event rows preserve their venue timezone", () => {
-  assert.match(migration, /add column if not exists time_zone text not null default 'Asia\\/Kolkata'/);
+  assert.ok(migration.includes("add column if not exists time_zone text not null default 'Asia/Kolkata'"));
 });
 
 test("raw invitation token hashes and service-only RSVP execution remain protected", () => {
