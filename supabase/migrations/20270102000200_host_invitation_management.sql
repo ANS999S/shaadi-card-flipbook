@@ -8,6 +8,10 @@ alter table public.weddings
 alter table public.invitation_links
   add column if not exists max_party_size smallint not null default 1 check (max_party_size between 1 and 20);
 
+alter table public.wedding_events
+  add column if not exists time_zone text not null default 'Asia/Kolkata'
+  check (char_length(time_zone) between 1 and 64);
+
 -- Hosts may inspect link metadata but cannot read token hashes or write links directly.
 revoke all on public.invitation_links from anon, authenticated;
 grant select (id, wedding_id, event_ids, max_party_size, expires_at, revoked_at, created_at)
