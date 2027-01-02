@@ -56,9 +56,10 @@ jobs:
           missing = [key for key in required_ids if key not in parser.ids]
           assert not missing, f"Missing required UI elements: {missing}"
 
-          scripts = re.findall(r"<script>([\s\S]*?)</script>", html)
-          assert len(scripts) == 1, "Expected exactly one inline application script"
-          Path("/tmp/shaadi-card-app.js").write_text(scripts[0], encoding="utf-8")
+          scripts = re.findall(r'<script type="module">([\\s\\S]*?)</script>', html)
+          assert len(scripts) == 1, "Expected exactly one inline application module"
+          Path("/tmp/shaadi-card-app.mjs").write_text(scripts[0], encoding="utf-8")
+          assert Path("lib/floral-art.mjs").is_file(), "Missing shared floral SVG renderer"
 
           manifest = json.loads(Path("manifest.webmanifest").read_text(encoding="utf-8"))
           assert manifest.get("name") == "Shaadi Card Studio"
@@ -85,13 +86,17 @@ jobs:
               assert feature in app_script, f"Missing app feature: {feature}"
 
           assert "data:image/jpeg;base64," in app_script
+          assert "import { floralDecor }" in app_script and "floralDecor(t,p)" in app_script
+          assert "const floralTags=" in app_script
           assert "localStorage" in app_script
           assert "./privacy.html" in html and "./terms.html" in html and "./help.html" in html
           assert "rel=\"canonical\"" in html
           print("HTML IDs, manifest and required app features: OK")
           PY
       - name: Check JavaScript syntax
-        run: node --check /tmp/shaadi-card-app.js
+        run: |
+          node --check /tmp/shaadi-card-app.mjs
+          node --check lib/floral-art.mjs
       - name: Check RSVP server modules
         run: |
           node --check api/rsvp.mjs
