@@ -29,10 +29,10 @@ Public website: https://ans999s.github.io/shaadi-card-flipbook/
 - `guest.html` — private, no-login guest invitation and RSVP form.
 - `lib/event-time.mjs` — venue-timezone conversion and display helpers.
 - `lib/floral-art.mjs` — original vector flower, leaf and botanical layout engine for all 30 invitation designs.
-- `lib/floral-art.mjs` — original vector flower, leaf and botanical layout engine for all 30 invitation designs.
 - `api/config.mjs`, `api/invitation.mjs`, `api/invitations.mjs`, `api/rsvp.mjs` — safe public config, invitation lookup, host link issue/revoke and RSVP submission handlers.
 - `supabase/migrations/` — host-owned wedding/event tables, private RSVP storage, owner-level row security and secure invitation management functions.
 - `docs/product-benchmark-and-roadmap.md` — competitive platform benchmark and phased product direction.
+- `docs/floral-design-system.md` — floral design rules, composition families and visual QA approach.
 - `docs/vercel-supabase-launch-checklist.md` — hosted deployment and launch checklist.
 - `docs/print-and-box-set.md` — print setup and sleeve assembly guide.
 - `docs/rsvp-architecture.md` — RSVP security and deployment setup.
