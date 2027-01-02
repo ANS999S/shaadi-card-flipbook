@@ -83,7 +83,7 @@ try {
     throw new Error(`Invitation preview reported a JavaScript error: ${pageErrors.join("; ")}`);
   }
 
-  await printPage.evaluate(() => document.fonts.ready);
+  await printPage.evaluate(() => document.fonts.ready.then(() => true));
   await (await import("node:fs/promises")).mkdir(outputDir, { recursive: true });
   await printPage.pdf({
     path: outputFile,
