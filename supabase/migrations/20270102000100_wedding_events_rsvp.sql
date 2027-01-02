@@ -99,7 +99,7 @@ create or replace function public.submit_public_rsvp(
   p_responses jsonb,
   p_ip_hash text
 )
-returns uuid
+returns jsonb
 language plpgsql
 security definer
 set search_path = ''
@@ -137,14 +137,14 @@ begin
   do update set attempts = private.rsvp_rate_limits.attempts + 1
   returning attempts into v_attempts;
   if v_attempts > 8 then
-    raise exception using errcode = 'P0001', message = 'rate_limited';
+    return jsonb_build_object('status', 'rate_limited');
   end if;
 
   select * into v_invite from public.invitation_links
   where token_hash = p_token_hash and revoked_at is null
     and (expires_at is null or expires_at > now());
   if not found then
-    raise exception using errcode = 'P0001', message = 'invalid_invitation';
+    return jsonb_build_object('status', 'invalid_invitation');
   end if;
 
   for v_item in select value from jsonb_array_elements(p_responses)
@@ -178,7 +178,7 @@ begin
     insert into public.rsvp_event_responses (rsvp_id, event_id, response)
     values (v_rsvp_id, v_event_id, v_response);
   end loop;
-  return v_rsvp_id;
+  return jsonb_build_object('status', 'submitted');
 end;
 $function$;
 
