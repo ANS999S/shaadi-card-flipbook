@@ -1,0 +1,50 @@
+name: Studio and Android checks
+# CI uses the maintained Android SDK setup action; legacy SDK tools are not installed.
+
+on:
+  push:
+    branches: [main, "feat/**"]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  web-tests:
+    name: Web and artwork tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run artwork and application tests
+        run: node --test
+
+  android-debug:
+    name: Build Android app
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+      - uses: android-actions/setup-android@v4
+        with:
+          packages: 'platform-tools'
+      - name: Accept Android SDK licences
+        run: yes | sdkmanager --licenses
+      - name: Install Android SDK 35
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - name: Assemble debug APK
+        run: gradle --no-daemon -p android :app:assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shaadi-card-studio-android-debug
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
