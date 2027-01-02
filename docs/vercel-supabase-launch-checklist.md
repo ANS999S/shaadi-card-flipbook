@@ -7,7 +7,7 @@ This guide is for the current static Shaadi Card Studio repository plus its Verc
 - GitHub Pages remains the existing public website.
 - The `api/rsvp.mjs` endpoint is not active on GitHub Pages.
 - The current endpoint accepts RSVP submissions only after Vercel and Supabase are configured.
-- The host dashboard, secure invitation-link issue/revoke UI and public RSVP form are not yet shipped.
+- Host and guest UI files now exist on `feat/rsvp-launch-readiness`, but the hosted workflow is not live or end-to-end verified.
 - Do not publish a live RSVP link or describe online RSVP as available until the full workflow is tested.
 
 ## 1. Import the GitHub repository into Vercel
@@ -24,9 +24,9 @@ Vercel's Git integration can make a Preview deployment for branch pushes and dep
 ## 2. Create and configure Supabase
 
 1. Create a new Supabase project for Shaadi Card Studio.
-2. Open the SQL Editor and review `supabase/migrations/20270102000100_wedding_events_rsvp.sql`.
-3. Apply the migration to the new project.
-4. Confirm the tables and Row Level Security policies exist.
+2. Open the SQL Editor and review both migrations.
+3. Apply `20270102000100_wedding_events_rsvp.sql` first, then `20270102000200_host_invitation_management.sql`.
+4. Confirm the tables, owner-only Row Level Security policies and host RPC functions exist.
 5. Keep the Supabase secret key only in Vercel server-side environment settings. Never put it in `index.html`, a browser script, GitHub source, or the Android APK.
 
 Use Supabase's current **publishable** and **secret** key types. Its current documentation says the legacy `anon` and `service_role` keys are being deprecated in early 2027. A secret key bypasses Row Level Security, so it belongs only in trusted backend code. See [Supabase API keys](https://supabase.com/docs/guides/getting-started/api-keys) and [securing data](https://supabase.com/docs/guides/database/secure-data).
@@ -39,6 +39,7 @@ In Vercel: Project → Settings → Environment Variables. Add these for the Pre
 | --- | --- |
 | `APP_ORIGIN` | Exact Preview origin including `https://`, with no path or trailing slash. |
 | `SUPABASE_URL` | Project URL from the Supabase project. |
+| `SUPABASE_PUBLISHABLE_KEY` | New Supabase publishable key. It is intentionally exposed to the host browser. |
 | `SUPABASE_SECRET_KEY` | The new Supabase secret key. Server-only. |
 | `RSVP_RATE_LIMIT_SECRET` | A separate high-entropy random secret. Do not reuse the Supabase key. |
 
@@ -57,13 +58,16 @@ Do not paste any secret into chat, GitHub issues, source files or screenshots. D
 - Confirm the database rejects event IDs outside the invitation's allowed event set.
 - Confirm one host cannot read another host's RSVPs.
 - Confirm rate limits and data-retention controls work.
-- Test a real guest submission and owner dashboard only with synthetic test data.
+- Test host sign-up/sign-in, wedding creation, event creation, link creation and revocation with synthetic data.
+- Test guest lookup and RSVP submission without a guest account.
+- Test owner-only dashboard and CSV export with synthetic data.
+- Confirm revoked/expired links stop both detail lookup and RSVP submission.
 
 The request-level tests in `tests/rsvp-api.test.mjs` exercise the Vercel handler without requiring a live Supabase project. They do not replace end-to-end testing against a disposable Supabase test project.
 
 ## 5. Production cutover (later)
 
-Only after the host dashboard, guest form, token controls, owner-only exports and end-to-end checks are complete:
+Only after host sign-in, guest form, token controls, owner-only exports and end-to-end checks all pass:
 1. Set Production environment variables.
 2. Deploy the production branch.
 3. Test the final production domain and update `APP_ORIGIN` to that exact origin.
