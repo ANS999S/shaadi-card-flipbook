@@ -132,10 +132,8 @@ declare
   v_response text;
   v_seen uuid[] := '{}'::uuid[];
 begin
-  if p_token_hash is null or p_token_hash !~ '^[a-f0-9]{64}
-
-     or p_ip_hash is null or p_ip_hash !~ '^[a-f0-9]{64}
- then
+  if p_token_hash is null or length(p_token_hash) <> 64 or p_token_hash ~ '[^a-f0-9]'
+     or p_ip_hash is null or length(p_ip_hash) <> 64 or p_ip_hash ~ '[^a-f0-9]' then
     raise exception using errcode = 'P0001', message = 'invalid_rsvp';
   end if;
   if p_guest_name is null or char_length(btrim(p_guest_name)) not between 2 and 80
