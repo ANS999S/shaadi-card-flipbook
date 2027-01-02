@@ -72,10 +72,12 @@ export default {
       if (response.ok && result?.status === 'submitted') return reply(201, { ok: true });
       if (response.ok && result?.status === 'rate_limited') return reply(429, { error: 'too_many_requests' });
       if (response.ok && result?.status === 'invalid_invitation') return reply(404, { error: 'invitation_not_found' });
+      if (response.ok && result?.status === 'invalid_guest_count') return reply(400, { error: 'invalid_guest_count' });
       const dbMessage = responseText.slice(0, 3_000);
       if (dbMessage.includes("rate_limited")) return reply(429, { error: "too_many_requests" });
       if (dbMessage.includes("invalid_invitation")) return reply(404, { error: "invitation_not_found" });
       if (dbMessage.includes("invalid_event")) return reply(400, { error: "invalid_event_selection" });
+      if (dbMessage.includes("invalid_guest_count")) return reply(400, { error: "invalid_guest_count" });
       if (dbMessage.includes("invalid_rsvp")) return reply(400, { error: "invalid_rsvp" });
       return reply(502, { error: "rsvp_service_unavailable" });
     } catch {
