@@ -1,0 +1,24 @@
+{
+  "id": "./",
+  "name": "Shaadi Card Studio",
+  "short_name": "Shaadi Card",
+  "description": "Choose, personalize, save and download an elegant wedding invitation.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "fullscreen",
+    "standalone"
+  ],
+  "orientation": "portrait",
+  "background_color": "#fffaf1",
+  "theme_color": "#681d31",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
