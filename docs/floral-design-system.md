@@ -44,6 +44,16 @@ The floral artwork tests check:
 
 The web workflow also syntax-checks the inline application module and the standalone SVG renderer. Visual review on small Android screens and physical proof printing remain necessary before a production release.
 
+## Visual quality pass — January 2027
+
+The latest refresh increases the size and density of each bouquet, adds overlapping petal layers, soft radial colour transitions, fine petal highlights, more botanical leaf detail and stronger individual flower silhouettes. The 30 named styles now use more recognisable visual treatments (including peonies, roses, daisies/cornflowers, jasmine, lilies, orchids, cherry blossoms, eucalyptus, marigolds, camellias, lavender, magnolia, tulips, sunflowers and iris).
+
+This remains original SVG artwork with a watercolor-inspired finish; it is not claimed to be a hand-painted raster watercolor collection. The 30 cards retain different edge compositions, and the same SVG renderer still supplies gallery, editor, PNG and print outputs.
+
+## Asset and licensing rule
+
+Do not copy a competitor's card, download its decorative artwork for reuse, or remove its branding/watermark. Greetings Island's terms reserve rights in its platform designs and artwork; its print release states personal, non-commercial use only. Where third-party artwork is useful, use only assets whose individual license permits the intended commercial use, record the author/source/license and comply with attribution/share-alike requirements. Openclipart states that its clipart is released under CC0, while Wikimedia Commons items can have different license and attribution requirements; verify each file page before shipping an asset.
+
 ## Next visual improvements
 
-The next design pass should focus on higher-detail watercolor-like petal shading, better font pairing and line spacing, alternate layouts for long regional-language names, and a matching stationery suite. Add each improvement only after checking that names, dates, venue information and print-safe margins remain readable.
+The next design pass should focus on high-resolution watercolor-like textures, better font pairing and line spacing, alternate layouts for long regional-language names, and a matching stationery suite. Add each improvement only after checking that names, dates, venue information and print-safe margins remain readable.
